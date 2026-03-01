@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { cart, type NewCart } from "@/db/db.schema";
+import { cart, type NewCart } from "@/db/schemas";
 
 export async function getCartByUser(userId: string) {
   return db.query.cart.findFirst({

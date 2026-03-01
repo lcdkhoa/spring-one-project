@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { userAddresses, type NewUserAddress } from "@/db/db.schema";
+import { userAddresses, type NewUserAddress } from "@/db/schemas";
 
 export async function getAddressesByUser(userId: string) {
   return db.query.userAddresses.findMany({

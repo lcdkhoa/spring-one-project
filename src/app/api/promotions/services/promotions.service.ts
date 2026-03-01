@@ -1,6 +1,6 @@
 import { and, eq, lte, gte } from "drizzle-orm";
 import { db } from "@/db";
-import { promotions, type NewPromotion } from "@/db/db.schema";
+import { promotions, type NewPromotion } from "@/db/schemas";
 
 export async function getPromotions(activeOnly = false) {
   return db.query.promotions.findMany({

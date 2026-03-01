@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { orderItems, type NewOrderItem } from "@/db/db.schema";
+import { orderItems, type NewOrderItem } from "@/db/schemas";
 
 export async function getItemsByOrder(orderId: string) {
   return db.query.orderItems.findMany({

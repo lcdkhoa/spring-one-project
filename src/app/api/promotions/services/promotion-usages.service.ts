@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { promotionUsages, type NewPromotionUsage } from "@/db/db.schema";
+import { promotionUsages, type NewPromotionUsage } from "@/db/schemas";
 
 export async function getUsagesByPromotion(promotionId: string) {
   return db.query.promotionUsages.findMany({

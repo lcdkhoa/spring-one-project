@@ -7,7 +7,7 @@ import {
   promotions,
   type NewOrder,
   type NewOrderItem,
-} from "@/db/db.schema";
+} from "@/db/schemas";
 
 export async function getOrders(
   opts: { limit?: number; offset?: number } = {}

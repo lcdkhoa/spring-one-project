@@ -1,6 +1,6 @@
 import { and, eq, ilike, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { products, inventoryLogs, type NewProduct } from "@/db/db.schema";
+import { products, inventoryLogs, type NewProduct } from "@/db/schemas";
 
 export interface GetProductsOptions {
   categoryId?: string;

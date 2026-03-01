@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { paymentMethods, type NewPaymentMethod } from "@/db/db.schema";
+import { paymentMethods, type NewPaymentMethod } from "@/db/schemas";
 
 export async function getPaymentMethods() {
   return db.query.paymentMethods.findMany({

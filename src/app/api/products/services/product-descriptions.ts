@@ -3,7 +3,7 @@ import { db } from "@/db";
 import {
   productDescriptions,
   type NewProductDescription,
-} from "@/db/db.schema";
+} from "@/db/schemas";
 
 export async function getDescriptionById(id: string) {
   return db.query.productDescriptions.findFirst({

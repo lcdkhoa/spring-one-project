@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { inventoryLogs, type NewInventoryLog } from "@/db/db.schema";
+import { inventoryLogs, type NewInventoryLog } from "@/db/schemas";
 
 export async function getLogsByProduct(
   productId: string,

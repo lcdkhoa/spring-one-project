@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { roles, type NewRole } from "@/db/db.schema";
+import { roles, type NewRole } from "@/db/schemas";
 
 export async function getRoles() {
   return db.query.roles.findMany({ orderBy: (r, { asc }) => [asc(r.name)] });

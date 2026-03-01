@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { categories, type NewCategory } from "@/db/db.schema";
+import { categories, type NewCategory } from "@/db/schemas";
 
 export async function getCategories(activeOnly = true) {
   return db.query.categories.findMany({

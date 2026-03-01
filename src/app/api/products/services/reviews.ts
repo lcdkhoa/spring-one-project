@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { reviews, products, type NewReview } from "@/db/db.schema";
+import { reviews, products, type NewReview } from "@/db/schemas";
 
 export async function getReviewsByProduct(
   productId: string,

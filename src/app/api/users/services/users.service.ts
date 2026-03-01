@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { users, type NewUser } from "@/db/db.schema";
+import { users, type NewUser } from "@/db/schemas";
 
 export async function getUsers() {
   return db.query.users.findMany({
