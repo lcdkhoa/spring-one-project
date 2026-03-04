@@ -38,5 +38,11 @@
     "submitButton": "Create Account",
     "hasAccount": "Already have an account?",
     "signInLink": "Sign in"
+  },
+  "UserNav": {
+    "profile": "Profile",
+    "logout": "Log out",
+    "logoutSuccess": "Logged out successfully",
+    "logoutError": "An error occurred during logout"
   }
 }

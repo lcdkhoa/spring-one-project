@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { Search, ShoppingCart, User } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { UserNav } from "@/components/layout/UserNav";
 
 export function Header() {
   const t = useTranslations("Header");
@@ -57,12 +58,7 @@ export function Header() {
             </Button>
           </Link>
 
-          <Link href="/login">
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-              <span className="sr-only">{t("login")}</span>
-            </Button>
-          </Link>
+          <UserNav />
         </div>
       </div>
 

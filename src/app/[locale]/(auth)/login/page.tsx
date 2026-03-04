@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
+import { useAuthStore } from "@/store/useAuthStore";
+import type { User } from "@/store/useAuthStore";
 import {
   Card,
   CardContent,
@@ -30,10 +32,18 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      await fetchApi("/api/users/login", {
-        method: "POST",
-        data: { identifier, password },
-      });
+      const res = await fetchApi<{ message: string; user: User }>(
+        "/api/users/login",
+        {
+          method: "POST",
+          data: { identifier, password },
+        }
+      );
+
+      // Update global session store with user data
+      if (res && res.user) {
+        useAuthStore.getState().setAuth(res.user);
+      }
 
       toast.success("Login successful!");
       router.push("/");

@@ -38,5 +38,11 @@
     "submitButton": "Tạo Tài Khoản",
     "hasAccount": "Đã có tài khoản?",
     "signInLink": "Đăng nhập"
+  },
+  "UserNav": {
+    "profile": "Trang cá nhân",
+    "logout": "Đăng xuất",
+    "logoutSuccess": "Đăng xuất thành công",
+    "logoutError": "Có lỗi xảy ra khi đăng xuất"
   }
 }
