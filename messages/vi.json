@@ -44,5 +44,27 @@
     "logout": "Đăng xuất",
     "logoutSuccess": "Đăng xuất thành công",
     "logoutError": "Có lỗi xảy ra khi đăng xuất"
+  },
+  "Footer": {
+    "aboutTitle": "Về chúng tôi",
+    "aboutDescription": "Cửa hàng cung cấp các linh kiện điện tử hiện đại, module và bộ kit DIY. Chúng tôi mang đến những linh kiện chất lượng cao cho các dự án kỹ thuật sáng tạo của bạn.",
+    "quickLinks": "Liên kết nhanh",
+    "customerService": "Dịch vụ khách hàng",
+    "contactUs": "Liên hệ với chúng tôi",
+    "shippingPolicy": "Chính sách vận chuyển",
+    "returnsRefunds": "Trả hàng & Hoàn tiền",
+    "faq": "Câu hỏi thường gặp",
+    "termsOfService": "Điều khoản dịch vụ",
+    "allRightsReserved": "Bảo lưu mọi quyền.",
+    "address": "S102 Vinhomes Grand Park, Long Thạnh Mỹ, TP. Hồ Chí Minh, Việt Nam"
+  },
+  "Common": {
+    "products": "Sản phẩm",
+    "categories": "Danh mục",
+    "aboutUs": "Về chúng tôi",
+    "contact": "Liên hệ",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
   }
 }

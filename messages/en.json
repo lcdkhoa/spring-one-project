@@ -44,5 +44,27 @@
     "logout": "Log out",
     "logoutSuccess": "Logged out successfully",
     "logoutError": "An error occurred during logout"
+  },
+  "Footer": {
+    "aboutTitle": "About Us",
+    "aboutDescription": "Your one-stop shop for modern electronic components, modules, and DIY kits. We provide high-quality parts for your creative technical projects.",
+    "quickLinks": "Quick Links",
+    "customerService": "Customer Service",
+    "contactUs": "Contact Us",
+    "shippingPolicy": "Shipping Policy",
+    "returnsRefunds": "Returns & Refunds",
+    "faq": "FAQ",
+    "termsOfService": "Terms of Service",
+    "allRightsReserved": "All rights reserved.",
+    "address": "S102 Vinhomes Grand Park, Long Thanh My, Ho Chi Minh City, Vietnam"
+  },
+  "Common": {
+    "products": "Products",
+    "categories": "Categories",
+    "aboutUs": "About Us",
+    "contact": "Contact",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
   }
 }
