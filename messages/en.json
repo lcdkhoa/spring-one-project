@@ -1,0 +1,14 @@
+{
+  "Header": {
+    "searchPlaceholder": "Search electronic components...",
+    "home": "Home",
+    "products": "Products",
+    "categories": "Categories",
+    "aboutUs": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "cart": "Cart",
+    "account": "Account",
+    "search": "Search"
+  }
+}

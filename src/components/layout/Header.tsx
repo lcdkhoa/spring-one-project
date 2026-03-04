@@ -1,10 +1,14 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Search, ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function Header() {
+  const t = useTranslations("Header");
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-8">
@@ -28,7 +32,7 @@ export function Header() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search electronic components..."
+              placeholder={t("searchPlaceholder")}
               className="w-full bg-muted/50 pl-8 md:w-[300px] lg:w-[400px]"
             />
           </div>
@@ -38,13 +42,15 @@ export function Header() {
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" className="md:hidden">
             <Search className="h-5 w-5" />
-            <span className="sr-only">Search</span>
+            <span className="sr-only">{t("search")}</span>
           </Button>
+
+          <LanguageSwitcher />
 
           <Link href="/cart">
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="h-5 w-5" />
-              <span className="sr-only">Cart</span>
+              <span className="sr-only">{t("cart")}</span>
               <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">
                 0
               </span>
@@ -54,7 +60,7 @@ export function Header() {
           <Link href="/login">
             <Button variant="ghost" size="icon">
               <User className="h-5 w-5" />
-              <span className="sr-only">Account</span>
+              <span className="sr-only">{t("login")}</span>
             </Button>
           </Link>
         </div>
@@ -64,31 +70,31 @@ export function Header() {
       <nav className="border-t hidden md:block">
         <div className="container mx-auto flex h-10 items-center px-4 md:px-8 space-x-6 text-sm font-medium text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
-            Home
+            {t("home")}
           </Link>
           <Link
             href="/products"
             className="hover:text-foreground transition-colors"
           >
-            Products
+            {t("products")}
           </Link>
           <Link
             href="/categories"
             className="hover:text-foreground transition-colors"
           >
-            Categories
+            {t("categories")}
           </Link>
           <Link
             href="/about"
             className="hover:text-foreground transition-colors"
           >
-            About Us
+            {t("aboutUs")}
           </Link>
           <Link
             href="/contact"
             className="hover:text-foreground transition-colors"
           >
-            Contact
+            {t("contact")}
           </Link>
         </div>
       </nav>
