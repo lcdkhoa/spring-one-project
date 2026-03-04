@@ -4,6 +4,7 @@ import "../css/globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { NextIntlClientProvider } from "next-intl";
+import { Toaster } from "@/components/ui/sonner";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -52,6 +53,7 @@ export default async function RootLayout({
           <Analytics />
           <SpeedInsights />
           {children}
+          <Toaster />
         </NextIntlClientProvider>
       </body>
     </html>

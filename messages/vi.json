@@ -10,5 +10,33 @@
     "cart": "Giỏ hàng",
     "account": "Tài khoản",
     "search": "Tìm kiếm"
+  },
+  "Login": {
+    "title": "Chào mừng trở lại",
+    "description": "Nhập email hoặc tên người dùng và mật khẩu của bạn để đăng nhập",
+    "identifierLabel": "Email hoặc Tên người dùng",
+    "identifierPlaceholder": "nguyenvana@gmail.com hoặc nam.nguyenvan",
+    "passwordLabel": "Mật khẩu",
+    "forgotPassword": "Quên mật khẩu?",
+    "signInButton": "Đăng nhập",
+    "noAccount": "Chưa có tài khoản?",
+    "createAccount": "Tạo tài khoản"
+  },
+  "AuthLayout": {
+    "backToStore": "Quay lại Cửa hàng"
+  },
+  "Register": {
+    "title": "Tạo tài khoản",
+    "description": "Nhập thông tin bên dưới để tạo tài khoản của bạn",
+    "fullNameLabel": "Họ và Tên",
+    "fullNamePlaceholder": "Nguyễn Văn A",
+    "usernameLabel": "Tên đăng nhập",
+    "usernamePlaceholder": "nguyenvana123",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Mật khẩu",
+    "submitButton": "Tạo Tài Khoản",
+    "hasAccount": "Đã có tài khoản?",
+    "signInLink": "Đăng nhập"
   }
 }

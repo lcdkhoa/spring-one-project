@@ -10,5 +10,33 @@
     "cart": "Cart",
     "account": "Account",
     "search": "Search"
+  },
+  "Login": {
+    "title": "Welcome back",
+    "description": "Enter your email or username and password to sign in",
+    "identifierLabel": "Email or Username",
+    "identifierPlaceholder": "username@example.com or user.name",
+    "passwordLabel": "Password",
+    "forgotPassword": "Forgot password?",
+    "signInButton": "Sign In",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create an account"
+  },
+  "AuthLayout": {
+    "backToStore": "Back to Store"
+  },
+  "Register": {
+    "title": "Create an account",
+    "description": "Enter your details below to create your account",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "John Doe",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "johndoe123",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "submitButton": "Create Account",
+    "hasAccount": "Already have an account?",
+    "signInLink": "Sign in"
   }
 }

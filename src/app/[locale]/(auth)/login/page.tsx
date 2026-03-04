@@ -1,6 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+import { fetchApi } from "@/lib/api";
 import {
   Card,
   CardContent,
@@ -11,30 +18,63 @@ import {
 } from "@/components/ui/card";
 
 export default function LoginPage() {
+  const t = useTranslations("Login");
+  const router = useRouter();
+
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    try {
+      await fetchApi("/api/users/login", {
+        method: "POST",
+        data: { identifier, password },
+      });
+
+      toast.success("Login successful!");
+      router.push("/");
+      router.refresh();
+    } catch (err: unknown) {
+      const errorMessage =
+        err instanceof Error ? err.message : "An unexpected error occurred";
+      toast.error(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <Card className="w-full shadow-lg border-muted">
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-2xl font-bold tracking-tight">
-          Welcome back
+          {t("title")}
         </CardTitle>
-        <CardDescription>
-          Enter your email and password to sign in
-        </CardDescription>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium leading-none" htmlFor="email">
-              Email
+            <label
+              className="text-sm font-medium leading-none"
+              htmlFor="identifier"
+            >
+              {t("identifierLabel")}
             </label>
             <Input
-              id="email"
-              placeholder="name@example.com"
-              type="email"
+              id="identifier"
+              placeholder={t("identifierPlaceholder")}
+              type="text"
               autoCapitalize="none"
-              autoComplete="email"
+              autoComplete="username"
               autoCorrect="off"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
               required
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -43,30 +83,37 @@ export default function LoginPage() {
                 className="text-sm font-medium leading-none"
                 htmlFor="password"
               >
-                Password
+                {t("passwordLabel")}
               </label>
               <Link
                 href="/forgot-password"
                 className="text-sm font-medium text-primary hover:underline"
               >
-                Forgot password?
+                {t("forgotPassword")}
               </Link>
             </div>
-            <Input id="password" type="password" required />
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              disabled={isLoading}
+            />
           </div>
-          <Button className="w-full" type="submit">
-            Sign In
+          <Button className="w-full" type="submit" disabled={isLoading}>
+            {isLoading ? "..." : t("signInButton")}
           </Button>
         </form>
       </CardContent>
       <CardFooter className="flex flex-col space-y-4 shadow-sm border-t pt-6 bg-muted/20">
         <div className="text-sm text-center text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          {t("noAccount")}{" "}
           <Link
             href="/register"
             className="font-medium text-primary hover:underline"
           >
-            Create an account
+            {t("createAccount")}
           </Link>
         </div>
       </CardFooter>
