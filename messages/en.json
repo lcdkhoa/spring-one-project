@@ -76,6 +76,26 @@
     "pagination": {
       "previous": "Previous",
       "next": "Next"
-    }
+    },
+    "addToCart": "Add to Cart",
+    "buyNow": "Buy Now",
+    "productDescription": "Product Description",
+    "specifications": "Specifications",
+    "reviews": "Reviews",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "sku": "SKU",
+    "brand": "Brand",
+    "category": "Category",
+    "quantity": "Quantity",
+    "condition": "Condition",
+    "returnPolicy": "7 days free return",
+    "genuineGuarantee": "100% Genuine product",
+    "availableShort": "available",
+    "availableLong": "{count} products available",
+    "subtotal": "Subtotal",
+    "defaultDescription": "{name} is a high-quality product, optimally designed for a perfect user experience.",
+    "updatingDescription": "Product details are being updated based on contentId {id}...",
+    "noDescription": "There is no detailed description for this product yet."
   }
 }

@@ -76,6 +76,26 @@
     "pagination": {
       "previous": "Trước",
       "next": "Sau"
-    }
+    },
+    "addToCart": "Thêm vào giỏ",
+    "buyNow": "Mua ngay",
+    "productDescription": "Mô tả sản phẩm",
+    "specifications": "Thông số kỹ thuật",
+    "reviews": "Đánh giá",
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "sku": "SKU",
+    "brand": "Thương hiệu",
+    "category": "Danh mục",
+    "quantity": "Số lượng",
+    "condition": "Tình trạng",
+    "returnPolicy": "7 ngày miễn phí trả hàng",
+    "genuineGuarantee": "Hàng chính hãng 100%",
+    "availableShort": "sẵn",
+    "availableLong": "{count} sản phẩm có sẵn",
+    "subtotal": "Tạm tính",
+    "defaultDescription": "{name} là sản phẩm chất lượng cao, thiết kế tối ưu cho trải nghiệm người dùng hoàn hảo.",
+    "updatingDescription": "Chi tiết sản phẩm đang được cập nhật thêm dựa trên contentId {id}...",
+    "noDescription": "Chưa có mô tả chi tiết cho sản phẩm này."
   }
 }
