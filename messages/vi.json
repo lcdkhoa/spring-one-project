@@ -3,7 +3,7 @@
     "searchPlaceholder": "Tìm kiếm linh kiện điện tử...",
     "home": "Trang chủ",
     "products": "Sản phẩm",
-    "categories": "Danh mục",
+    "articles": "Bài viết",
     "aboutUs": "Về chúng tôi",
     "contact": "Liên hệ",
     "login": "Đăng nhập",
@@ -66,5 +66,16 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "Products": {
+    "title": "Sản phẩm",
+    "all": "Tất cả",
+    "productCount": "({count} sản phẩm)",
+    "noProducts": "Không tìm thấy sản phẩm nào.",
+    "ratingCount": "({count} đánh giá)",
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau"
+    }
   }
 }

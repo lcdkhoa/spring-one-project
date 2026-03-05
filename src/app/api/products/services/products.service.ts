@@ -34,6 +34,25 @@ export async function getProducts(opts: GetProductsOptions = {}) {
   });
 }
 
+export async function countProducts(
+  opts: Omit<GetProductsOptions, "limit" | "offset"> = {}
+) {
+  const { categoryId, activeOnly = true, search } = opts;
+
+  const result = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(products)
+    .where(
+      and(
+        activeOnly ? eq(products.isActive, true) : undefined,
+        categoryId ? eq(products.categoryId, categoryId) : undefined,
+        search ? ilike(products.name, `%${search}%`) : undefined
+      )
+    );
+
+  return Number(result[0]?.count || 0);
+}
+
 export async function getProductById(id: string) {
   return db.query.products.findFirst({
     where: eq(products.id, id),

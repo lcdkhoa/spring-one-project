@@ -75,10 +75,10 @@ export function Header() {
             {t("products")}
           </Link>
           <Link
-            href="/categories"
+            href="/articles"
             className="hover:text-foreground transition-colors"
           >
-            {t("categories")}
+            {t("articles")}
           </Link>
           <Link
             href="/about"

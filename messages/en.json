@@ -3,7 +3,7 @@
     "searchPlaceholder": "Search electronic components...",
     "home": "Home",
     "products": "Products",
-    "categories": "Categories",
+    "articles": "Articles",
     "aboutUs": "About Us",
     "contact": "Contact",
     "login": "Login",
@@ -66,5 +66,16 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "Products": {
+    "title": "Products",
+    "all": "All",
+    "productCount": "({count} products)",
+    "noProducts": "No products found.",
+    "ratingCount": "({count} reviews)",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
   }
 }
