@@ -2,7 +2,7 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Cpu, Zap, Box, Wrench } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { HeroCarousel } from "@/components/storefront/HeroCarousel";
 
 // Dummy data
 const featuredProducts = [
@@ -80,15 +80,18 @@ export default function StorefrontHome() {
             </div>
           </div>
           <div className="flex-1 w-full max-w-md md:max-w-full">
-            <div className="relative aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-muted-foreground/20">
-              <Image
-                src="https://placehold.co/800x600/png?text=Electronics+Showcase"
-                alt="Electronic components showcase"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
+            <HeroCarousel
+              images={[
+                {
+                  desktop: "/banner/lg/banner.png",
+                  mobile: "/banner/sx/banner.png",
+                },
+                {
+                  desktop: "/banner/lg/banner2.png",
+                  mobile: "/banner/sx/banner2.png",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>
