@@ -88,52 +88,48 @@ export default async function ProductsPage({
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 bg-[#f8fafc] min-h-screen">
-      {/* <Breadcrumbs
-        items={[
-          { label: t("title") || "Sản phẩm", href: `/${locale}/products` },
-          ...(currentCategory ? [{ label: currentCategory.name }] : []),
-        ]}
-      /> */}
+    <div className="container mx-auto px-4 py-8 min-h-screen">
       <div className="flex flex-col md:flex-row gap-8">
         {/* Sidebar */}
         <aside className="w-full md:w-64 shrink-0">
-          <nav className="flex flex-col gap-2 sticky top-24">
-            <Link
-              href={buildUrl(1, "")}
-              className={cn(
-                "flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors hover:bg-white hover:shadow-sm",
-                !categoryId
-                  ? "bg-white shadow-sm text-orange-500 font-bold"
-                  : "text-gray-600"
-              )}
-            >
-              <Flame className="w-5 h-5" />
-              <span>{t("all")}</span>
-            </Link>
-
-            {categories.map((c) => (
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100/50 p-2 sticky top-24 h-fit">
+            <nav className="flex flex-col gap-2">
               <Link
-                key={c.id}
-                href={buildUrl(1, c.id)}
+                href={buildUrl(1, "")}
                 className={cn(
-                  "flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors hover:bg-white hover:shadow-sm",
-                  categoryId === c.id
-                    ? "bg-white shadow-sm text-[#186BA3] font-bold"
+                  "flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors hover:bg-gray-50",
+                  !categoryId
+                    ? "bg-gray-50 text-orange-500 font-bold"
                     : "text-gray-600"
                 )}
               >
-                <div
-                  className={
-                    categoryId === c.id ? "text-[#186BA3]" : "text-gray-400"
-                  }
-                >
-                  {getCategoryIcon(c.code)}
-                </div>
-                <span>{c.name}</span>
+                <Flame className="w-5 h-5" />
+                <span>{t("all")}</span>
               </Link>
-            ))}
-          </nav>
+
+              {categories.map((c) => (
+                <Link
+                  key={c.id}
+                  href={buildUrl(1, c.id)}
+                  className={cn(
+                    "flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors hover:bg-gray-50",
+                    categoryId === c.id
+                      ? "bg-[#186BA3]/5 text-[#186BA3] font-bold"
+                      : "text-gray-600"
+                  )}
+                >
+                  <div
+                    className={
+                      categoryId === c.id ? "text-[#186BA3]" : "text-gray-400"
+                    }
+                  >
+                    {getCategoryIcon(c.code)}
+                  </div>
+                  <span>{c.name}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
         </aside>
 
         {/* Main Content */}

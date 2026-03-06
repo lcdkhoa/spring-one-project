@@ -149,40 +149,6 @@ export default function StorefrontHome() {
           </Button>
         </div>
       </section>
-
-      {/* Newsletter / CTA */}
-      <section className="container mx-auto px-4">
-        <div className="rounded-3xl bg-primary text-primary-foreground p-8 md:p-16 text-center space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl aspect-square rounded-full bg-black/10 blur-3xl" />
-          </div>
-
-          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Never miss a deal
-            </h2>
-            <p className="text-primary-foreground/80 md:text-lg">
-              Subscribe to our newsletter to get updates on new products,
-              guides, and exclusive discounts.
-            </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex h-12 w-full rounded-md border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-2 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary-foreground focus:ring-offset-2 focus:ring-offset-primary disabled:cursor-not-allowed disabled:opacity-50"
-                required
-              />
-              <Button
-                type="submit"
-                variant="secondary"
-                className="h-12 px-8 font-semibold"
-              >
-                Subscribe
-              </Button>
-            </form>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

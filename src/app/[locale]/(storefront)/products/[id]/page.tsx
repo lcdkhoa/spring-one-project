@@ -37,7 +37,7 @@ export default async function ProductDetailPage({
   const ratingCount = product.ratingCount || 278;
 
   return (
-    <div className="container mx-auto px-4 py-8 bg-[#f8fafc] min-h-screen">
+    <div className="container mx-auto px-4 py-8 min-h-screen">
       <Breadcrumbs
         items={[
           { label: t("title") || "Sản phẩm", href: `/${locale}/products` },
