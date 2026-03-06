@@ -19,7 +19,7 @@ export function ProductGallery({
     return (
       <div className="relative aspect-square w-full rounded-2xl bg-gray-100 flex items-center justify-center overflow-hidden">
         <Image
-          src="https://placehold.co/800x800/png?text=Product"
+          src="https://picsum.photos/800/800"
           alt={productName}
           fill
           className="object-cover"

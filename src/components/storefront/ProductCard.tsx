@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Plus, Star } from "lucide-react";
@@ -38,7 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <Card className="group flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg border-muted/60 rounded-2xl bg-white shadow-sm border-0">
-      <CardHeader className="p-3 relative aspect-[4/3] overflow-hidden bg-white rounded-t-2xl">
+      <div className="p-3 relative aspect-[1] overflow-hidden bg-white rounded-t-2xl">
         <Link
           href={`/products/${product.id}`}
           className="block h-full w-full relative rounded-xl overflow-hidden"
@@ -61,7 +61,7 @@ export function ProductCard({ product }: { product: Product }) {
             </Badge>
           )}
         </div>
-      </CardHeader>
+      </div>
 
       <CardContent className="flex flex-col flex-1 p-4 pt-1">
         <Link

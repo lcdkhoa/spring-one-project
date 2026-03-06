@@ -65,7 +65,8 @@
     "contact": "Contact",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "loading": "Loading..."
   },
   "Products": {
     "title": "Products",
