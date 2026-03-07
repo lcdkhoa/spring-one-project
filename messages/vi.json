@@ -61,13 +61,13 @@
   },
   "Common": {
     "products": "Sản phẩm",
-    "categories": "Danh mục",
+    "facebook": "Facebook",
     "aboutUs": "Về chúng tôi",
     "contact": "Liên hệ",
-    "facebook": "Facebook",
-    "instagram": "Instagram",
-    "twitter": "Twitter",
-    "loading": "Đang tải..."
+    "youtube": "YouTube",
+    "tiktok": "TikTok",
+    "loading": "Đang tải...",
+    "articles": "Bài viết"
   },
   "Products": {
     "title": "Sản phẩm",
@@ -170,5 +170,19 @@
     },
     "noProducts": "Không có sản phẩm nào trong danh mục này.",
     "accessDenied": "Bạn không có quyền truy cập trang này."
+  },
+  "Storefront": {
+    "shopByCategory": "Danh mục sản phẩm",
+    "viewAll": "Xem tất cả",
+    "categories": {
+      "diy": "DIY",
+      "hoc-cu": "Học cụ",
+      "in-3d": "In 3D",
+      "mo-hinh-stem": "Mô hình STEM",
+      "robot": "ROBOT",
+      "stem-kits": "STEM Kits"
+    },
+    "featuredProducts": "Sản phẩm nổi bật",
+    "viewAllProducts": "Xem tất cả sản phẩm"
   }
 }

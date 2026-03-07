@@ -61,13 +61,13 @@
   },
   "Common": {
     "products": "Products",
-    "categories": "Categories",
+    "facebook": "Facebook",
     "aboutUs": "About Us",
     "contact": "Contact",
-    "facebook": "Facebook",
-    "instagram": "Instagram",
-    "twitter": "Twitter",
-    "loading": "Loading..."
+    "youtube": "YouTube",
+    "tiktok": "TikTok",
+    "loading": "Loading...",
+    "articles": "Articles"
   },
   "Products": {
     "title": "Products",
@@ -170,5 +170,19 @@
     },
     "noProducts": "No products found in this category.",
     "accessDenied": "You do not have permission to access this page."
+  },
+  "Storefront": {
+    "shopByCategory": "Shop by Category",
+    "viewAll": "View All",
+    "categories": {
+      "diy": "DIY",
+      "hoc-cu": "Learning Tools",
+      "in-3d": "3D Printing",
+      "mo-hinh-stem": "STEM Models",
+      "robot": "ROBOT",
+      "stem-kits": "STEM Kits"
+    },
+    "featuredProducts": "Featured Products",
+    "viewAllProducts": "View All Products"
   }
 }

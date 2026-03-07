@@ -1,53 +1,73 @@
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Cpu, Zap, Box, Wrench } from "lucide-react";
+import { db } from "@/db";
+import { sql } from "drizzle-orm";
+import {
+  ArrowRight,
+  Hammer,
+  GraduationCap,
+  Box,
+  Microscope,
+  Bot,
+  CircuitBoard,
+  Cpu,
+} from "lucide-react";
 import Link from "next/link";
 import { HeroCarousel } from "@/components/storefront/HeroCarousel";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { cn } from "@/lib/utils";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
-// Dummy data
-const featuredProducts = [
-  {
-    id: "1",
-    name: "Arduino Uno R3 Compatible Board",
-    price: 150000,
-    originalPrice: 180000,
-    imageUrl: "https://placehold.co/400x400/png?text=Arduino+Uno",
-    category: "Development Boards",
-    isNew: true,
-  },
-  {
-    id: "2",
-    name: "Raspberry Pi 4 Model B - 4GB",
-    price: 1450000,
-    imageUrl: "https://placehold.co/400x400/png?text=Raspberry+Pi+4",
-    category: "Development Boards",
-  },
-  {
-    id: "3",
-    name: "ESP32 NodeMCU WiFi+Bluetooth",
-    price: 85000,
-    originalPrice: 100000,
-    imageUrl: "https://placehold.co/400x400/png?text=ESP32",
-    category: "Modules",
-    isNew: false,
-  },
-  {
-    id: "4",
-    name: "5V 2 Channel Relay Module",
-    price: 25000,
-    imageUrl: "https://placehold.co/400x400/png?text=Relay+Module",
-    category: "Modules",
-  },
-];
+// Dummy data for fallback or reference if needed, but we'll fetch from DB
 
-const categories = [
-  { name: "Arduino & Boards", icon: Cpu, href: "/categories/arduino" },
-  { name: "Sensors & Modules", icon: Zap, href: "/categories/sensors" },
-  { name: "Components", icon: Box, href: "/categories/components" },
-  { name: "Tools & Equipment", icon: Wrench, href: "/categories/tools" },
-];
+const getCategoryIcon = (code: string) => {
+  const codes: Record<string, React.ReactNode> = {
+    diy: <Hammer className="h-8 w-8" />,
+    "hoc-cu": <GraduationCap className="h-8 w-8" />,
+    "in-3d": <Box className="h-8 w-8" />,
+    "mo-hinh-stem": <Microscope className="h-8 w-8" />,
+    robot: <Bot className="h-8 w-8" />,
+    "stem-kits": <CircuitBoard className="h-8 w-8" />,
+  };
+  return codes[code] || <Cpu className="h-8 w-8" />;
+};
 
-export default function StorefrontHome() {
+export default async function StorefrontHome({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Storefront");
+
+  const categories = await db.query.categories.findMany({
+    where: (c, { eq }) => eq(c.isActive, true),
+    orderBy: (c, { asc }) => [asc(c.name)],
+  });
+
+  const featuredProducts = await db.query.products.findMany({
+    where: (p, { eq }) => eq(p.isActive, true),
+    orderBy: sql`RANDOM()`,
+    limit: 4,
+  });
+
+  const formattedProducts = featuredProducts.map((p) => ({
+    id: p.id,
+    name: p.name,
+    price: Number(p.price),
+    imageUrl: p.imageUrls?.split(",")[0] || null,
+    isNew:
+      new Date().getTime() - new Date(p.createdAt).getTime() <
+      7 * 24 * 60 * 60 * 1000, // New if within 7 days
+  }));
+
   return (
     <div className="flex flex-col gap-16 pb-16">
       {/* Hero Section */}
@@ -70,13 +90,12 @@ export default function StorefrontHome() {
               Discover top-quality electronic components, development boards,
               and tools for your next big idea. Fast shipping nationwide.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <Button size="lg" className="text-md h-12 px-8">
-                Shop Now
-              </Button>
-              <Button size="lg" variant="outline" className="text-md h-12 px-8">
-                View Categories
-              </Button>
+            <div className="flex flex-col sm:flex-row justify-end md:justify-end pr-50">
+              <Link href="/products">
+                <Button size="lg" className="text-md h-12 px-8">
+                  Shop Now
+                </Button>
+              </Link>
             </div>
           </div>
           <div className="flex-1 w-full max-w-md md:max-w-full">
@@ -100,55 +119,69 @@ export default function StorefrontHome() {
       <section className="container mx-auto px-4">
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Shop by Category
+            {t("shopByCategory")}
           </h2>
-          <Button variant="ghost" className="hidden sm:flex" asChild>
-            <Link href="/categories">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {categories.map((cat, index) => (
-            <Link
-              key={index}
-              href={cat.href}
-              className="group flex flex-col items-center gap-4 p-6 rounded-2xl border bg-card hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:shadow-md"
-            >
-              <div className="p-4 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                <cat.icon className="h-8 w-8" />
-              </div>
-              <span className="font-semibold text-center">{cat.name}</span>
-            </Link>
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          className="w-full relative px-12"
+        >
+          <CarouselContent className="-ml-4">
+            {categories.map((c) => (
+              <CarouselItem
+                key={c.id}
+                className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/6"
+              >
+                <Link
+                  href={`/${locale}/products?category=${c.id}`}
+                  className={cn(
+                    "flex flex-col items-center gap-4 p-6 rounded-2xl border bg-card hover:bg-accent hover:text-accent-foreground transition-all duration-300 hover:shadow-md h-full group"
+                  )}
+                >
+                  <div className="p-4 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    {getCategoryIcon(c.code)}
+                  </div>
+                  <span className="font-semibold text-center line-clamp-1">
+                    {c.name}
+                  </span>
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="absolute left-0 -translate-x-1/2" />
+          <CarouselNext className="absolute right-0 translate-x-1/2" />
+        </Carousel>
       </section>
 
       {/* Featured Products */}
-      <section className="container mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Featured Products
-          </h2>
-          <Button variant="ghost" className="hidden sm:flex" asChild>
-            <Link href="/products">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+      {formattedProducts.length >= 4 && (
+        <section className="container mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              {t("featuredProducts")}
+            </h2>
+            <Button variant="ghost" className="hidden sm:flex" asChild>
+              <Link href="/products">
+                {t("viewAll")} <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {formattedProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
 
-        <div className="mt-8 text-center sm:hidden">
-          <Button variant="outline" className="w-full" asChild>
-            <Link href="/products">View All Products</Link>
-          </Button>
-        </div>
-      </section>
+          <div className="mt-8 text-center sm:hidden">
+            <Button variant="outline" className="w-full" asChild>
+              <Link href="/products">{t("viewAllProducts")}</Link>
+            </Button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
