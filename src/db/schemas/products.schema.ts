@@ -24,7 +24,8 @@ export const products = pgTable(
     name: varchar("name", { length: 100 }).notNull(),
     brand: varchar("brand", { length: 100 }),
     price: numeric("price", { precision: 12, scale: 2 }).notNull(),
-    imageUrls: text("image_urls"), // comma-separated Cloudinary IDs
+    imageUrls: text("image_urls"), // comma-separated Cloudinary public IDs (max 5)
+    videoUrl: varchar("video_url", { length: 255 }), // Cloudinary public ID for product video
     stock: integer("stock").notNull().default(0),
     specs: jsonb("specs"),
     weight: numeric("weight", { precision: 8, scale: 3 }),

@@ -15,11 +15,26 @@ export function ProductGallery({
 }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const getImageUrl = (url: string | null) => {
+    const defaultImage = "https://placehold.co/800x800/png?text=Product";
+    if (!url) return defaultImage;
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+
+    // Cloudinary ID handling
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+    if (cloudName) {
+      return `https://res.cloudinary.com/${cloudName}/image/upload/w_800,q_auto,f_auto/${url}`;
+    }
+    return defaultImage;
+  };
+
+  const parsedUrls = imageUrls?.length ? imageUrls.map(getImageUrl) : [];
+
   if (!imageUrls || imageUrls.length === 0) {
     return (
       <div className="relative aspect-square w-full rounded-2xl bg-gray-100 flex items-center justify-center overflow-hidden">
         <Image
-          src="https://picsum.photos/800/800"
+          src={getImageUrl(null)}
           alt={productName}
           fill
           className="object-cover"
@@ -34,7 +49,7 @@ export function ProductGallery({
       {/* Main Image */}
       <div className="relative aspect-square w-full lg:max-h-[500px] lg:max-w-[500px] lg:mx-auto rounded-2xl bg-gray-50 overflow-hidden border border-gray-100">
         <Image
-          src={imageUrls[activeIndex]}
+          src={parsedUrls[activeIndex]}
           alt={`${productName} - Image ${activeIndex + 1}`}
           fill
           className="object-cover transition-all duration-500 ease-in-out hover:scale-105 cursor-crosshair"
@@ -43,9 +58,9 @@ export function ProductGallery({
       </div>
 
       {/* Thumbnails */}
-      {imageUrls.length > 1 && (
+      {parsedUrls.length > 1 && (
         <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x">
-          {imageUrls.map((url, index) => (
+          {parsedUrls.map((url, index) => (
             <button
               key={index}
               onClick={() => setActiveIndex(index)}

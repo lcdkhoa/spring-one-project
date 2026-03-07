@@ -9,6 +9,7 @@ export interface User {
   email: string;
   avatarUrl: string | null;
   roleId: string;
+  roleCode: string;
 }
 
 interface AuthState {

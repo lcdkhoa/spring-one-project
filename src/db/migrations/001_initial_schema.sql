@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS products (
   brand           VARCHAR(100),
   price           NUMERIC(12, 2) NOT NULL CHECK (price >= 0),
   image_urls      TEXT,                   -- comma-separated Cloudinary IDs
+  video_url       VARCHAR(255),
   stock           INTEGER        NOT NULL DEFAULT 0 CHECK (stock >= 0),
   specs           JSONB,
   weight          NUMERIC(8, 3)  CHECK (weight >= 0),

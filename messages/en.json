@@ -41,6 +41,7 @@
   },
   "UserNav": {
     "profile": "Profile",
+    "productManagement": "Product Management",
     "logout": "Log out",
     "logoutSuccess": "Logged out successfully",
     "logoutError": "An error occurred during logout"
@@ -98,5 +99,76 @@
     "defaultDescription": "{name} is a high-quality product, optimally designed for a perfect user experience.",
     "updatingDescription": "Product details are being updated based on contentId {id}...",
     "noDescription": "There is no detailed description for this product yet."
+  },
+  "ProductManagement": {
+    "title": "Product Management",
+    "allCategories": "All",
+    "addProduct": "Add Product",
+    "editProduct": "Edit Product",
+    "deleteProduct": "Delete Product",
+    "searchPlaceholder": "Search by product name...",
+    "tableHeaders": {
+      "image": "Image",
+      "name": "Product Name",
+      "sku": "SKU",
+      "code": "Code",
+      "brand": "Brand",
+      "price": "Price",
+      "stock": "Stock",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "form": {
+      "name": "Product Name",
+      "namePlaceholder": "E.g. Arduino Mega 2560",
+      "sku": "SKU",
+      "skuPlaceholder": "E.g. ARD-MEGA-2560",
+      "code": "Product Code",
+      "codePlaceholder": "E.g. SP001",
+      "brand": "Brand",
+      "brandPlaceholder": "E.g. Arduino",
+      "price": "Price (VND)",
+      "pricePlaceholder": "E.g. 250000",
+      "stock": "Stock",
+      "stockPlaceholder": "0",
+      "category": "Category",
+      "selectCategory": "Select a category...",
+      "weight": "Weight (kg)",
+      "weightPlaceholder": "E.g. 0.05",
+      "specs": "Specifications (JSON)",
+      "specsPlaceholder": "E.g. voltage: 5V, current: 40mA",
+      "isActive": "Active listing",
+      "images": "Product Images",
+      "imagesHint": "Max 5 images (JPEG, PNG, WebP). Each image max 5MB.",
+      "video": "Product Video",
+      "videoHint": "Max 1 video (MP4, WebM). Max 100MB.",
+      "uploadImages": "Choose Images",
+      "uploadVideo": "Choose Video",
+      "submit": "Save",
+      "cancel": "Cancel",
+      "submitting": "Saving...",
+      "uploading": "Uploading media..."
+    },
+    "confirmDelete": {
+      "title": "Confirm Delete",
+      "description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "createSuccess": "Product created successfully!",
+      "createError": "Failed to create product.",
+      "updateSuccess": "Product updated successfully!",
+      "updateError": "Failed to update product.",
+      "deleteSuccess": "Product deleted successfully!",
+      "deleteError": "Failed to delete product.",
+      "uploadError": "Failed to upload media."
+    },
+    "noProducts": "No products found in this category.",
+    "accessDenied": "You do not have permission to access this page."
   }
 }

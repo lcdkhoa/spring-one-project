@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { User, LogOut } from "lucide-react";
+import { User, LogOut, Package } from "lucide-react";
 import { Link, useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
@@ -52,6 +52,8 @@ export function UserNav() {
     );
   }
 
+  const isAdmin = user.roleCode === "admin";
+
   // Render Dropdown menu when authenticated
   return (
     <DropdownMenu>
@@ -82,6 +84,20 @@ export function UserNav() {
             <span>{t("profile")}</span>
           </Link>
         </DropdownMenuItem>
+        {isAdmin && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link
+                href="/products/management"
+                className="w-full flex items-center text-muted-foreground"
+              >
+                <Package className="mr-2 h-4 w-4" />
+                <span>{t("productManagement")}</span>
+              </Link>
+            </DropdownMenuItem>
+          </>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={handleLogout}

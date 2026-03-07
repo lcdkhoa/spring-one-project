@@ -33,8 +33,20 @@ export function ProductCard({ product }: { product: Product }) {
   const rating = product.rating || 4.8;
   const ratingCount = product.ratingCount || 278;
 
-  const defaultImage = "https://placehold.co/400x400/png?text=Product";
-  const imageUrl = product.imageUrl || defaultImage;
+  const getImageUrl = (url: string | null) => {
+    const defaultImage = "https://placehold.co/400x400/png?text=Product";
+    if (!url) return defaultImage;
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+
+    // Cloudinary ID handling
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+    if (cloudName) {
+      return `https://res.cloudinary.com/${cloudName}/image/upload/w_500,q_auto,f_auto/${url}`;
+    }
+    return defaultImage;
+  };
+
+  const imageUrl = getImageUrl(product.imageUrl);
 
   return (
     <Card className="group flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg border-muted/60 rounded-2xl bg-white shadow-sm border-0">

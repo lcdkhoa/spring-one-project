@@ -41,6 +41,7 @@
   },
   "UserNav": {
     "profile": "Trang cá nhân",
+    "productManagement": "Quản lí sản phẩm",
     "logout": "Đăng xuất",
     "logoutSuccess": "Đăng xuất thành công",
     "logoutError": "Có lỗi xảy ra khi đăng xuất"
@@ -98,5 +99,76 @@
     "defaultDescription": "{name} là sản phẩm chất lượng cao, thiết kế tối ưu cho trải nghiệm người dùng hoàn hảo.",
     "updatingDescription": "Chi tiết sản phẩm đang được cập nhật thêm dựa trên contentId {id}...",
     "noDescription": "Chưa có mô tả chi tiết cho sản phẩm này."
+  },
+  "ProductManagement": {
+    "title": "Quản lí sản phẩm",
+    "allCategories": "Tất cả",
+    "addProduct": "Thêm sản phẩm",
+    "editProduct": "Sửa sản phẩm",
+    "deleteProduct": "Xóa sản phẩm",
+    "searchPlaceholder": "Tìm kiếm theo tên sản phẩm...",
+    "tableHeaders": {
+      "image": "Ảnh",
+      "name": "Tên sản phẩm",
+      "sku": "SKU",
+      "code": "Mã SP",
+      "brand": "Thương hiệu",
+      "price": "Giá",
+      "stock": "Tồn kho",
+      "status": "Trạng thái",
+      "actions": "Hành động"
+    },
+    "status": {
+      "active": "Đang bán",
+      "inactive": "Ẩn"
+    },
+    "form": {
+      "name": "Tên sản phẩm",
+      "namePlaceholder": "VD: Arduino Mega 2560",
+      "sku": "SKU",
+      "skuPlaceholder": "VD: ARD-MEGA-2560",
+      "code": "Mã sản phẩm",
+      "codePlaceholder": "VD: SP001",
+      "brand": "Thương hiệu",
+      "brandPlaceholder": "VD: Arduino",
+      "price": "Giá (VNĐ)",
+      "pricePlaceholder": "VD: 250000",
+      "stock": "Tồn kho",
+      "stockPlaceholder": "0",
+      "category": "Danh mục",
+      "selectCategory": "Chọn danh mục...",
+      "weight": "Khối lượng (kg)",
+      "weightPlaceholder": "VD: 0.05",
+      "specs": "Thông số kỹ thuật (JSON)",
+      "specsPlaceholder": "Ví dụ: voltage: 5V, current: 40mA",
+      "isActive": "Đang kinh doanh",
+      "images": "Ảnh sản phẩm",
+      "imagesHint": "Tối đa 5 ảnh (JPEG, PNG, WebP). Mỗi ảnh tối đa 5MB.",
+      "video": "Video sản phẩm",
+      "videoHint": "Tối đa 1 video (MP4, WebM). Tối đa 100MB.",
+      "uploadImages": "Chọn ảnh",
+      "uploadVideo": "Chọn video",
+      "submit": "Lưu",
+      "cancel": "Hủy",
+      "submitting": "Đang lưu...",
+      "uploading": "Đang tải ảnh/video..."
+    },
+    "confirmDelete": {
+      "title": "Xác nhận xóa sản phẩm",
+      "description": "Bạn có chắc muốn xóa sản phẩm \"{name}\"? Thao tác này không thể hoàn tác.",
+      "confirm": "Xóa",
+      "cancel": "Hủy"
+    },
+    "toast": {
+      "createSuccess": "Tạo sản phẩm thành công!",
+      "createError": "Tạo sản phẩm thất bại.",
+      "updateSuccess": "Cập nhật sản phẩm thành công!",
+      "updateError": "Cập nhật sản phẩm thất bại.",
+      "deleteSuccess": "Xóa sản phẩm thành công!",
+      "deleteError": "Xóa sản phẩm thất bại.",
+      "uploadError": "Tải ảnh/video thất bại."
+    },
+    "noProducts": "Không có sản phẩm nào trong danh mục này.",
+    "accessDenied": "Bạn không có quyền truy cập trang này."
   }
 }
