@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { User, LogOut, Package, Loader2 } from "lucide-react";
+import { User, LogOut, Package, Loader2, ShoppingBag, ClipboardList } from "lucide-react";
 import { Link, useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
@@ -89,6 +89,15 @@ export function UserNav() {
             <span>{t("profile")}</span>
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild className="cursor-pointer">
+          <Link
+            href="/orders"
+            className="w-full flex items-center text-muted-foreground"
+          >
+            <ShoppingBag className="mr-2 h-4 w-4" />
+            <span>{t("myOrders")}</span>
+          </Link>
+        </DropdownMenuItem>
         {isAdmin && (
           <>
             <DropdownMenuSeparator />
@@ -99,6 +108,15 @@ export function UserNav() {
               >
                 <Package className="mr-2 h-4 w-4" />
                 <span>{t("productManagement")}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link
+                href="/orders/management"
+                className="w-full flex items-center text-muted-foreground"
+              >
+                <ClipboardList className="mr-2 h-4 w-4" />
+                <span>{t("orderManagement")}</span>
               </Link>
             </DropdownMenuItem>
           </>

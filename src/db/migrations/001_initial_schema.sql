@@ -168,7 +168,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS promotions_code_uniq ON promotions (code);
 -- =============================================================================
 CREATE TABLE IF NOT EXISTS payment_methods (
   id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
-  code        TEXT        NOT NULL CHECK (code IN ('cash', 'credit_card', 'debit_card', 'online_payment')),
+  code        TEXT        NOT NULL CHECK (code IN ('cash', 'credit_card', 'debit_card', 'online_payment', 'bank_transfer')),
   name        VARCHAR(50) NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()

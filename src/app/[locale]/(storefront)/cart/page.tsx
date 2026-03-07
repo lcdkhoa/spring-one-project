@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Loading } from "@/components/ui/loading";
 import { useCartStore, type CartItemData } from "@/store/useCartStore";
 import { useAuthStore } from "@/store/useAuthStore";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { formatPrice, getImageUrl } from "@/lib/format";
 
 function CartItemRow({
@@ -131,6 +131,7 @@ export default function CartPage() {
   const { isAuthenticated } = useAuthStore();
   const { cart, isLoading, isMutating, fetchCart, updateItem, removeItem } =
     useCartStore();
+  const router = useRouter();
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
@@ -303,6 +304,10 @@ export default function CartPage() {
             <Button
               className="h-12 px-8 bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold text-[15px] shadow-md shadow-[#186BA3]/20 rounded-xl"
               disabled={selectedIds.size === 0}
+              onClick={() => {
+                const itemIds = Array.from(selectedIds).join(",");
+                router.push(`/checkout?items=${itemIds}`);
+              }}
             >
               {t("placeOrder")}
             </Button>

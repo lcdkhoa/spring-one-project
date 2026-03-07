@@ -12,7 +12,7 @@ ON CONFLICT (code) DO NOTHING;
 
 DO $$
 DECLARE
-    role_admin_id uuid;
+    role_admin_id = 'ad880837-2cba-44bc-b17b-b849c78dffb4';
 BEGIN
     SELECT id INTO role_admin_id FROM roles WHERE code = 'admin';
 
