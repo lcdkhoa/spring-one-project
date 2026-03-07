@@ -25,7 +25,6 @@ export async function GET() {
       {
         status: "error",
         message: "Failed to connect to the database",
-        error: error instanceof Error ? error.message : String(error),
       },
       { status: 500 }
     );

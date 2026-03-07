@@ -13,32 +13,11 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import {
-  Flame,
-  Hammer,
-  GraduationCap,
-  Box,
-  Microscope,
-  Bot,
-  CircuitBoard,
-  Cpu,
-} from "lucide-react";
+import { Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/storefront/Breadcrumbs";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-
-// Map some categories to icons (fallback to Cpu if not matched)
-const getCategoryIcon = (code: string) => {
-  const codes: Record<string, React.ReactNode> = {
-    diy: <Hammer className="w-5 h-5" />,
-    "hoc-cu": <GraduationCap className="w-5 h-5" />,
-    "in-3d": <Box className="w-5 h-5" />,
-    "mo-hinh-stem": <Microscope className="w-5 h-5" />,
-    robot: <Bot className="w-5 h-5" />,
-    "stem-kits": <CircuitBoard className="w-5 h-5" />,
-  };
-  return codes[code] || <Cpu className="w-5 h-5" />;
-};
+import { getCategoryIcon } from "@/lib/category-icons";
 
 export default async function ProductsPage({
   params,
@@ -123,7 +102,7 @@ export default async function ProductsPage({
                       categoryId === c.id ? "text-[#186BA3]" : "text-gray-400"
                     }
                   >
-                    {getCategoryIcon(c.code)}
+                    {getCategoryIcon(c.code, "w-5 h-5")}
                   </div>
                   <span>{c.name}</span>
                 </Link>

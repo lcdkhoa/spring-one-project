@@ -48,7 +48,7 @@ export async function fetchApi<T = unknown>(
         (responseData?.error as string) ||
         (responseData?.message as string) ||
         response.statusText ||
-        "Thao tác thất bại.";
+        "Request failed";
       throw new ApiError(errorMessage, response.status, responseData);
     }
 
@@ -57,9 +57,8 @@ export async function fetchApi<T = unknown>(
     if (error instanceof ApiError) {
       throw error;
     }
-    // Handle network errors or other unexpected errors
     throw new ApiError(
-      error instanceof Error ? error.message : "Đã xảy ra lỗi kết nối.",
+      error instanceof Error ? error.message : "Network error",
       0
     );
   }

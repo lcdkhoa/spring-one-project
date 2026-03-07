@@ -8,11 +8,16 @@ interface RateLimitRecord {
   expiresAt: number;
 }
 
+const MAX_CACHE_SIZE = 10_000;
+const CLEANUP_INTERVAL_MS = 60 * 1000;
+
 class InMemoryRateLimiter {
   private cache: Map<string, RateLimitRecord>;
+  private lastCleanup: number;
 
   constructor() {
     this.cache = new Map();
+    this.lastCleanup = Date.now();
   }
 
   /**
@@ -21,10 +26,17 @@ class InMemoryRateLimiter {
    */
   limit(identifier: string, options: RateLimitOptions): boolean {
     const now = Date.now();
+
+    if (
+      now - this.lastCleanup > CLEANUP_INTERVAL_MS ||
+      this.cache.size > MAX_CACHE_SIZE
+    ) {
+      this.cleanup(now);
+    }
+
     const record = this.cache.get(identifier);
 
     if (!record || now > record.expiresAt) {
-      // First request or expired window -> set new window
       this.cache.set(identifier, {
         count: 1,
         expiresAt: now + options.windowMs,
@@ -33,18 +45,23 @@ class InMemoryRateLimiter {
     }
 
     if (record.count >= options.limit) {
-      // Limit exceeded
       return false;
     }
 
-    // Increment count
     record.count++;
-    this.cache.set(identifier, record);
     return true;
+  }
+
+  private cleanup(now: number) {
+    for (const [key, record] of this.cache) {
+      if (now > record.expiresAt) {
+        this.cache.delete(key);
+      }
+    }
+    this.lastCleanup = now;
   }
 }
 
-// Global instance to persist across API requests in development/serverless
 const globalForRateLimiter = global as unknown as {
   limiter: InMemoryRateLimiter | undefined;
 };

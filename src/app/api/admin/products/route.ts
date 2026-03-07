@@ -7,6 +7,13 @@ import {
   createProduct,
 } from "@/app/api/products/services/products.service";
 
+const QuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(500).default(20),
+  categoryId: z.string().uuid().optional(),
+  search: z.string().max(200).optional(),
+});
+
 const ProductSchema = z.object({
   sku: z.string().min(1, "SKU is required"),
   code: z.string().min(1, "Code is required"),
@@ -27,10 +34,21 @@ export async function GET(request: NextRequest) {
     await requireAdmin(request);
 
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1", 10);
-    const limit = parseInt(searchParams.get("limit") || "20", 10);
-    const categoryId = searchParams.get("categoryId") || undefined;
-    const search = searchParams.get("search") || undefined;
+    const parsed = QuerySchema.safeParse({
+      page: searchParams.get("page") ?? undefined,
+      limit: searchParams.get("limit") ?? undefined,
+      categoryId: searchParams.get("categoryId") || undefined,
+      search: searchParams.get("search") || undefined,
+    });
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid query parameters" },
+        { status: 400 }
+      );
+    }
+
+    const { page, limit, categoryId, search } = parsed.data;
     const offset = (page - 1) * limit;
 
     const [items, total] = await Promise.all([

@@ -2,21 +2,50 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { users } from "@/db/schemas";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
+import { rateLimiter } from "@/lib/rate-limit";
+
+const RegisterSchema = z.object({
+  username: z
+    .string()
+    .min(3, "Username must be at least 3 characters")
+    .max(50)
+    .regex(/^[a-zA-Z0-9_]+$/, "Username must be alphanumeric"),
+  password: z.string().min(6, "Password must be at least 6 characters").max(128),
+  email: z.string().email("Invalid email address").max(255),
+  firstName: z.string().max(100).optional().nullable(),
+  lastName: z.string().max(100).optional().nullable(),
+  phone: z.string().max(20).optional().nullable(),
+  gender: z.string().max(10).optional().nullable(),
+});
 
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for") || "unknown_ip";
+  const isAllowed = rateLimiter.limit(`register_${ip}`, {
+    limit: 5,
+    windowMs: 60 * 1000,
+  });
+
+  if (!isAllowed) {
+    return NextResponse.json(
+      { error: "Too many attempts. Please try again later." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await req.json();
-    const { username, password, email, firstName, lastName, phone, gender } =
-      body;
-
-    if (!username || !password || !email) {
+    const parsed = RegisterSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Missing required fields" },
+        { error: "Validation failed", details: parsed.error.format() },
         { status: 400 }
       );
     }
 
-    // Check if user already exists
+    const { username, password, email, firstName, lastName, phone, gender } =
+      parsed.data;
+
     const existingUser = await db.query.users.findFirst({
       where: (u, { or, eq }) =>
         or(eq(u.username, username), eq(u.email, email)),
@@ -29,38 +58,35 @@ export async function POST(req: Request) {
       );
     }
 
-    // Get default role (user)
     const userRole = await db.query.roles.findFirst({
       where: (r, { eq }) => eq(r.code, "user"),
     });
 
     if (!userRole) {
       return NextResponse.json(
-        { error: "Internal server error: Default role 'user' not found" },
+        { error: "Internal server error" },
         { status: 500 }
       );
     }
 
-    // Hash password
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Insert user
     const [newUser] = await db
       .insert(users)
       .values({
         username,
         email,
         password: hashedPassword,
-        firstName,
-        lastName,
-        phone,
-        gender,
+        firstName: firstName || null,
+        lastName: lastName || null,
+        phone: phone || null,
+        gender: gender || null,
         roleId: userRole.id,
       })
       .returning();
 
-    // Remove password from response
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { password: _, ...userWithoutPassword } = newUser;
 
     return NextResponse.json(

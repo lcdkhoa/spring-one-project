@@ -86,7 +86,7 @@ export function HeroCarousel({ images, interval = 3000 }: HeroCarouselProps) {
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={cn(
-                "w-2 h-2 rounded-full transition-all",
+                "w-2 h-2 rounded-full transition-all cursor-pointer",
                 index === currentIndex
                   ? "bg-white w-6"
                   : "bg-white/50 hover:bg-white/80"

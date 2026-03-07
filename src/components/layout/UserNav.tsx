@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   DropdownMenu,
@@ -11,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { User, LogOut, Package } from "lucide-react";
+import { User, LogOut, Package, Loader2 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
@@ -22,9 +23,11 @@ export function UserNav() {
   const router = useRouter();
   const t = useTranslations("UserNav");
   const h = useTranslations("Header");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogout = async () => {
     try {
+      setIsLoggingOut(true);
       await fetchApi("/api/users/logout", { method: "POST" });
       clearAuth();
       toast.info(t("logoutSuccess"));
@@ -32,6 +35,8 @@ export function UserNav() {
       router.refresh();
     } catch {
       toast.error(t("logoutError"));
+    } finally {
+      setIsLoggingOut(false);
     }
   };
 
@@ -101,9 +106,14 @@ export function UserNav() {
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={handleLogout}
+          disabled={isLoggingOut}
           className="cursor-pointer text-red-600 focus:text-red-500"
         >
-          <LogOut className="mr-2 h-4 w-4" />
+          {isLoggingOut ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <LogOut className="mr-2 h-4 w-4" />
+          )}
           <span>{t("logout")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -2,12 +2,17 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { z } from "zod";
 import { rateLimiter } from "@/lib/rate-limit";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
+const LoginSchema = z.object({
+  identifier: z.string().min(1, "Identifier is required").max(255),
+  password: z.string().min(1, "Password is required").max(128),
+});
+
 export async function POST(req: Request) {
-  // Rate limit: Max 5 login attempts per minute per IP
   const ip = req.headers.get("x-forwarded-for") || "unknown_ip";
   const isAllowed = rateLimiter.limit(`login_${ip}`, {
     limit: 5,
@@ -23,14 +28,15 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { identifier, password } = body; // accept username or email
-
-    if (!identifier || !password) {
+    const parsed = LoginSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
       );
     }
+
+    const { identifier, password } = parsed.data;
 
     // Find user (by username or email) with role
     const user = await db.query.users.findFirst({

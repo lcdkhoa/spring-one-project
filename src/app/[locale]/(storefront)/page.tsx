@@ -2,16 +2,7 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { Button } from "@/components/ui/button";
 import { db } from "@/db";
 import { sql } from "drizzle-orm";
-import {
-  ArrowRight,
-  Hammer,
-  GraduationCap,
-  Box,
-  Microscope,
-  Bot,
-  CircuitBoard,
-  Cpu,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { HeroCarousel } from "@/components/storefront/HeroCarousel";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,20 +14,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-
-// Dummy data for fallback or reference if needed, but we'll fetch from DB
-
-const getCategoryIcon = (code: string) => {
-  const codes: Record<string, React.ReactNode> = {
-    diy: <Hammer className="h-8 w-8" />,
-    "hoc-cu": <GraduationCap className="h-8 w-8" />,
-    "in-3d": <Box className="h-8 w-8" />,
-    "mo-hinh-stem": <Microscope className="h-8 w-8" />,
-    robot: <Bot className="h-8 w-8" />,
-    "stem-kits": <CircuitBoard className="h-8 w-8" />,
-  };
-  return codes[code] || <Cpu className="h-8 w-8" />;
-};
+import { getCategoryIcon } from "@/lib/category-icons";
 
 export default async function StorefrontHome({
   params,

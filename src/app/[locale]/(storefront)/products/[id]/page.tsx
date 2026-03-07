@@ -2,9 +2,10 @@ import { notFound } from "next/navigation";
 import { getProductById } from "@/app/api/products/services/products.service";
 import { Breadcrumbs } from "@/components/storefront/Breadcrumbs";
 import { ProductGallery } from "@/components/storefront/ProductGallery";
+import { ProductActions } from "@/components/storefront/ProductActions";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Star, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { formatPrice } from "@/lib/format";
 
 export default async function ProductDetailPage({
   params,
@@ -29,10 +30,6 @@ export default async function ProductDetailPage({
   }
 
   const imageUrls = product.imageUrls ? product.imageUrls.split(",") : [];
-  const formatPrice = (price: number | string) => {
-    return new Intl.NumberFormat("vi-VN").format(Number(price)) + "đ";
-  };
-
   const rating = product.rating ? Number(product.rating) : 4.8;
   const ratingCount = product.ratingCount || 278;
 
@@ -136,67 +133,11 @@ export default async function ProductDetailPage({
 
           {/* Right: Actions */}
           <div className="lg:col-span-3">
-            <div className="border border-gray-200 rounded-2xl p-5 shadow-sm lg:sticky lg:top-24 bg-white flex flex-col">
-              <h3 className="font-bold text-gray-900 mb-4 hidden lg:block">
-                {t("quantity")}
-              </h3>
-
-              {/* Quantity Selection */}
-              <div className="flex lg:flex-col items-center lg:items-center gap-4 mb-6">
-                <span className="flex lg:hidden w-24 text-sm text-gray-500 shrink-0">
-                  {t("quantity")}
-                </span>
-                <div className="flex-1 lg:flex-none flex justify-between items-center gap-3 w-full">
-                  <div className="flex items-center border border-gray-300 rounded-lg bg-gray-50 overflow-hidden shrink-0 lg:w-full lg:justify-between">
-                    <button className="px-3 py-2 text-gray-600 hover:bg-gray-200 transition-colors w-10 lg:w-12 flex items-center justify-center font-medium">
-                      -
-                    </button>
-                    <input
-                      type="text"
-                      className="w-12 lg:flex-1 text-center border-x border-gray-300 py-2 text-sm outline-none bg-white font-medium"
-                      defaultValue="1"
-                    />
-                    <button className="px-3 py-2 text-gray-600 hover:bg-gray-200 transition-colors w-10 lg:w-12 flex items-center justify-center font-medium">
-                      +
-                    </button>
-                  </div>
-                  <span className="text-xs text-gray-500 lg:hidden shrink-0">
-                    {product.stock} {t("availableShort")}
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-xs text-gray-500 mb-6 hidden lg:block text-center border-b border-gray-100 pb-4">
-                {t("availableLong", { count: product.stock })}
-              </div>
-
-              {/* Total Price Estimate */}
-              <div className="hidden lg:flex justify-between items-center mb-6">
-                <span className="text-gray-500 font-medium text-sm">
-                  {t("subtotal")}
-                </span>
-                <span className="text-xl font-bold text-[#186BA3]">
-                  {formatPrice(product.price)}
-                </span>
-              </div>
-
-              {/* Buttons */}
-              <div className="flex lg:flex-col gap-3">
-                <Button
-                  className="flex-1 lg:w-full h-12 bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold text-[15px] shadow-md shadow-[#186BA3]/20"
-                  disabled={product.stock === 0}
-                >
-                  {t("buyNow")}
-                </Button>
-                <Button
-                  variant="outline"
-                  className="flex-1 lg:w-full h-12 text-[#186BA3] border-[#186BA3] bg-[#186BA3]/5 hover:bg-[#186BA3]/10 font-semibold text-[15px]"
-                  disabled={product.stock === 0}
-                >
-                  {t("addToCart")}
-                </Button>
-              </div>
-            </div>
+            <ProductActions
+              productId={product.id}
+              price={Number(product.price)}
+              stock={product.stock}
+            />
           </div>
         </div>
       </div>

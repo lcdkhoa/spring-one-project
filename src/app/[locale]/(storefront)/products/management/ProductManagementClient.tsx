@@ -139,7 +139,7 @@ function ImagePreviewList({
             <button
               type="button"
               onClick={() => onRemove(id)}
-              className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
             >
               <X className="h-3 w-3" />
             </button>
@@ -222,7 +222,7 @@ function ProductFormDialog({
   const handleUploadImages = async (files: FileList) => {
     const remaining = 5 - imagePublicIds.length;
     if (remaining <= 0) {
-      toast.error("Đã đủ 5 ảnh tối đa.");
+      toast.error(t("toast.maxImages"));
       return;
     }
     const selected = Array.from(files).slice(0, remaining);
@@ -287,7 +287,7 @@ function ProductFormDialog({
         try {
           specsObj = JSON.parse(form.specs);
         } catch {
-          toast.error("Thông số JSON không hợp lệ.");
+          toast.error(t("toast.invalidJson"));
           setSaving(false);
           return;
         }
@@ -411,7 +411,7 @@ function ProductFormDialog({
                 value={form.categoryId}
                 onChange={handleField}
                 required
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
               >
                 <option value="">{t("form.selectCategory")}</option>
                 {categories.map((c) => (
@@ -480,7 +480,7 @@ function ProductFormDialog({
               onChange={handleField}
               placeholder={t("form.specsPlaceholder")}
               rows={3}
-              className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring font-mono resize-none"
+              className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring font-mono resize-none cursor-text"
             />
           </div>
 
@@ -492,7 +492,7 @@ function ProductFormDialog({
               name="isActive"
               checked={form.isActive}
               onChange={handleField}
-              className="h-4 w-4 rounded border-input"
+              className="h-4 w-4 rounded border-input cursor-pointer"
             />
             <label
               htmlFor="isActive"
@@ -569,7 +569,7 @@ function ProductFormDialog({
                   <button
                     type="button"
                     onClick={() => setVideoPublicId("")}
-                    className="ml-1 text-destructive"
+                    className="ml-1 text-destructive cursor-pointer"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -854,11 +854,11 @@ export function ProductManagementClient() {
       setCategories(catRes.data);
       setProducts(prodRes.data);
     } catch {
-      toast.error("Không thể tải dữ liệu.");
+      toast.error(t("toast.loadError"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     loadData();
@@ -901,7 +901,10 @@ export function ProductManagementClient() {
                 {t("title")}
               </h1>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {products.length} sản phẩm · {categories.length} danh mục
+                {t("stats", {
+                  products: products.length,
+                  categories: categories.length,
+                })}
               </p>
             </div>
           </div>
@@ -918,7 +921,7 @@ export function ProductManagementClient() {
           <div className="flex items-center justify-center py-24">
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
               <Loader2 className="h-8 w-8 animate-spin" />
-              <span className="text-sm">Đang tải...</span>
+              <span className="text-sm">{t("loading")}</span>
             </div>
           </div>
         ) : (

@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { Search, ShoppingCart } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { UserNav } from "@/components/layout/UserNav";
+import { CartBadge } from "@/components/layout/CartBadge";
 
 export function Header() {
   const t = useTranslations("Header");
@@ -48,15 +49,7 @@ export function Header() {
 
           <LanguageSwitcher />
 
-          <Link href="/cart">
-            <Button variant="ghost" size="icon" className="relative">
-              <ShoppingCart className="h-5 w-5" />
-              <span className="sr-only">{t("cart")}</span>
-              <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">
-                0
-              </span>
-            </Button>
-          </Link>
+          <CartBadge />
 
           <UserNav />
         </div>

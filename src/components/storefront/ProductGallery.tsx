@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { getImageUrl } from "@/lib/format";
 
 interface ProductGalleryProps {
   imageUrls: string[];
@@ -15,26 +16,16 @@ export function ProductGallery({
 }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const getImageUrl = (url: string | null) => {
-    const defaultImage = "https://placehold.co/800x800/png?text=Product";
-    if (!url) return defaultImage;
-    if (url.startsWith("http") || url.startsWith("/")) return url;
+  const resolveUrl = (url: string | null) =>
+    getImageUrl(url, { width: 800 });
 
-    // Cloudinary ID handling
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-    if (cloudName) {
-      return `https://res.cloudinary.com/${cloudName}/image/upload/w_800,q_auto,f_auto/${url}`;
-    }
-    return defaultImage;
-  };
-
-  const parsedUrls = imageUrls?.length ? imageUrls.map(getImageUrl) : [];
+  const parsedUrls = imageUrls?.length ? imageUrls.map(resolveUrl) : [];
 
   if (!imageUrls || imageUrls.length === 0) {
     return (
       <div className="relative aspect-square w-full rounded-2xl bg-gray-100 flex items-center justify-center overflow-hidden">
         <Image
-          src={getImageUrl(null)}
+          src={resolveUrl(null)}
           alt={productName}
           fill
           className="object-cover"
@@ -65,7 +56,7 @@ export function ProductGallery({
               key={index}
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "relative h-20 w-20 shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200 snap-start",
+                "relative h-20 w-20 shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200 snap-start cursor-pointer",
                 activeIndex === index
                   ? "border-[#186BA3] shadow-md ring-2 ring-[#186BA3]/20"
                   : "border-transparent hover:border-gray-200"

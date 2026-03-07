@@ -34,13 +34,13 @@ export function LanguageSwitcher() {
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onClick={() => switchLanguage("vi")}
-          className={locale === "vi" ? "bg-accent" : ""}
+          className={`cursor-pointer ${locale === "vi" ? "bg-accent" : ""}`}
         >
           Tiếng Việt (VN)
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => switchLanguage("en")}
-          className={locale === "en" ? "bg-accent" : ""}
+          className={`cursor-pointer ${locale === "en" ? "bg-accent" : ""}`}
         >
           English (US)
         </DropdownMenuItem>
