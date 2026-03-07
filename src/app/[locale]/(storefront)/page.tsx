@@ -40,10 +40,11 @@ export default async function StorefrontHome({
     id: p.id,
     name: p.name,
     price: Number(p.price),
+    stock: p.stock,
     imageUrl: p.imageUrls?.split(",")[0] || null,
     isNew:
       new Date().getTime() - new Date(p.createdAt).getTime() <
-      7 * 24 * 60 * 60 * 1000, // New if within 7 days
+      7 * 24 * 60 * 60 * 1000,
   }));
 
   return (
