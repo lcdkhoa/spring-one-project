@@ -41,7 +41,8 @@ export function AddToCartDrawer({
   onOpenChange,
 }: AddToCartDrawerProps) {
   const t = useTranslations("Cart");
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const { addToCart } = useCartStore();
   const router = useRouter();
 
@@ -63,6 +64,10 @@ export function AddToCartDrawer({
   };
 
   const handleAddToCart = async () => {
+    if (isAdmin) {
+      toast.error(t("adminCannotAddToCart"));
+      return;
+    }
     if (!isAuthenticated) {
       toast.warning(t("loginRequired"));
       router.push("/login");

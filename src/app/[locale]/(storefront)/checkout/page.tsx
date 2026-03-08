@@ -43,7 +43,8 @@ interface PaymentMethod {
 
 export default function CheckoutPage() {
   const t = useTranslations("Checkout");
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const { cart, isLoading: cartLoading, fetchCart } = useCartStore();
   const router = useRouter();
 
@@ -224,20 +225,8 @@ export default function CheckoutPage() {
     }
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="container mx-auto px-4 py-16 min-h-screen">
-        <div className="flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm">
-          <ShoppingCart className="h-16 w-16 text-gray-300 mb-4" />
-          <p className="text-gray-500 mb-6">{t("loginRequired")}</p>
-          <Link href="/login">
-            <Button className="bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold">
-              {t("backToCart")}
-            </Button>
-          </Link>
-        </div>
-      </div>
-    );
+  if (!isAuthenticated || isAdmin) {
+    return null;
   }
 
   if (isLoading || cartLoading) {

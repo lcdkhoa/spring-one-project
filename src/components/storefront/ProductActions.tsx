@@ -23,7 +23,8 @@ export function ProductActions({
 }: ProductActionsProps) {
   const t = useTranslations("Products");
   const tCart = useTranslations("Cart");
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const { addToCart } = useCartStore();
   const router = useRouter();
 
@@ -54,6 +55,10 @@ export function ProductActions({
   };
 
   const handleAddToCart = async () => {
+    if (isAdmin) {
+      toast.error(tCart("adminCannotAddToCart"));
+      return;
+    }
     if (!isAuthenticated) {
       toast.warning(tCart("loginRequired"));
       router.push("/login");
@@ -72,6 +77,10 @@ export function ProductActions({
   };
 
   const handleBuyNow = async () => {
+    if (isAdmin) {
+      toast.error(tCart("adminCannotAddToCart"));
+      return;
+    }
     if (!isAuthenticated) {
       toast.warning(tCart("loginRequired"));
       router.push("/login");
@@ -148,31 +157,37 @@ export function ProductActions({
       </div>
 
       {/* Buttons */}
-      <div className="flex lg:flex-col gap-3">
-        <Button
-          className="flex-1 lg:w-full h-12 bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold text-[15px] shadow-md shadow-[#186BA3]/20"
-          disabled={isDisabled || isBuying}
-          onClick={handleBuyNow}
-        >
-          {isBuying ? (
-            <span className="animate-pulse">{t("buyNow")}</span>
-          ) : (
-            t("buyNow")
-          )}
-        </Button>
-        <Button
-          variant="outline"
-          className="flex-1 lg:w-full h-12 text-[#186BA3] border-[#186BA3] bg-[#186BA3]/5 hover:bg-[#186BA3]/10 font-semibold text-[15px]"
-          disabled={isDisabled || isAdding}
-          onClick={handleAddToCart}
-        >
-          {isAdding ? (
-            <span className="animate-pulse">{t("addToCart")}</span>
-          ) : (
-            t("addToCart")
-          )}
-        </Button>
-      </div>
+      {isAdmin ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-700 font-medium">
+          {tCart("adminCannotPurchase")}
+        </div>
+      ) : (
+        <div className="flex lg:flex-col gap-3">
+          <Button
+            className="flex-1 lg:w-full h-12 bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold text-[15px] shadow-md shadow-[#186BA3]/20"
+            disabled={isDisabled || isBuying}
+            onClick={handleBuyNow}
+          >
+            {isBuying ? (
+              <span className="animate-pulse">{t("buyNow")}</span>
+            ) : (
+              t("buyNow")
+            )}
+          </Button>
+          <Button
+            variant="outline"
+            className="flex-1 lg:w-full h-12 text-[#186BA3] border-[#186BA3] bg-[#186BA3]/5 hover:bg-[#186BA3]/10 font-semibold text-[15px]"
+            disabled={isDisabled || isAdding}
+            onClick={handleAddToCart}
+          >
+            {isAdding ? (
+              <span className="animate-pulse">{t("addToCart")}</span>
+            ) : (
+              t("addToCart")
+            )}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

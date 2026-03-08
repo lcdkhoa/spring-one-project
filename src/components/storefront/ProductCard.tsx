@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { AddToCartDrawer } from "@/components/storefront/AddToCartDrawer";
 import { formatPrice, getImageUrl } from "@/lib/format";
+import { useAuthStore } from "@/store/useAuthStore";
 
 interface Product {
   id: string;
@@ -26,14 +27,16 @@ interface Product {
 
 export function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("Products");
+  const { user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : 0;
 
-  const rating = product.rating || 4.8;
-  const ratingCount = product.ratingCount || 278;
+  const rating = product.rating || 0;
+  const ratingCount = product.ratingCount || 0;
   const imageUrl = getImageUrl(product.imageUrl, { width: 500 });
 
   return (
@@ -106,23 +109,27 @@ export function ProductCard({ product }: { product: Product }) {
                 </span>
               )}
             </div>
-            <Button
-              size="icon"
-              variant="outline"
-              className="h-8 w-8 rounded-full border-[#186BA3] text-[#186BA3] hover:bg-[#186BA3] hover:text-white shrink-0 hover:scale-105 transition-all"
-              onClick={() => setDrawerOpen(true)}
-            >
-              <Plus className="h-5 w-5" strokeWidth={2.5} />
-            </Button>
+            {!isAdmin && (
+              <Button
+                size="icon"
+                variant="outline"
+                className="h-8 w-8 rounded-full border-[#186BA3] text-[#186BA3] hover:bg-[#186BA3] hover:text-white shrink-0 hover:scale-105 transition-all"
+                onClick={() => setDrawerOpen(true)}
+              >
+                <Plus className="h-5 w-5" strokeWidth={2.5} />
+              </Button>
+            )}
           </div>
         </CardContent>
       </Card>
 
-      <AddToCartDrawer
-        product={product}
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-      />
+      {!isAdmin && (
+        <AddToCartDrawer
+          product={product}
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
+        />
+      )}
     </>
   );
 }

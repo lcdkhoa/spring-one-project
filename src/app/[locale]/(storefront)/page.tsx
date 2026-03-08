@@ -42,6 +42,8 @@ export default async function StorefrontHome({
     price: Number(p.price),
     stock: p.stock,
     imageUrl: p.imageUrls?.split(",")[0] || null,
+    rating: p.rating ? Number(p.rating) : null,
+    ratingCount: p.ratingCount ?? 0,
     isNew:
       new Date().getTime() - new Date(p.createdAt).getTime() <
       7 * 24 * 60 * 60 * 1000,

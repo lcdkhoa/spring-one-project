@@ -89,15 +89,17 @@ export function UserNav() {
             <span>{t("profile")}</span>
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer">
-          <Link
-            href="/orders"
-            className="w-full flex items-center text-muted-foreground"
-          >
-            <ShoppingBag className="mr-2 h-4 w-4" />
-            <span>{t("myOrders")}</span>
-          </Link>
-        </DropdownMenuItem>
+        {!isAdmin && (
+          <DropdownMenuItem asChild className="cursor-pointer">
+            <Link
+              href="/orders"
+              className="w-full flex items-center text-muted-foreground"
+            >
+              <ShoppingBag className="mr-2 h-4 w-4" />
+              <span>{t("myOrders")}</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
         {isAdmin && (
           <>
             <DropdownMenuSeparator />

@@ -65,7 +65,8 @@ const STATUS_CONFIG: Record<
 
 export default function OrdersPage() {
   const t = useTranslations("Orders");
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -87,20 +88,8 @@ export default function OrdersPage() {
     }
   }, [isAuthenticated, loadOrders]);
 
-  if (!isAuthenticated) {
-    return (
-      <div className="container mx-auto px-4 py-16 min-h-screen">
-        <div className="flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm">
-          <Package className="h-16 w-16 text-gray-300 mb-4" />
-          <p className="text-gray-500 mb-6">{t("noOrders")}</p>
-          <Link href="/login">
-            <Button className="bg-[#186BA3] hover:bg-[#186BA3]/90 text-white font-semibold">
-              {t("continueShopping")}
-            </Button>
-          </Link>
-        </div>
-      </div>
-    );
+  if (!isAuthenticated || isAdmin) {
+    return null;
   }
 
   if (isLoading) {

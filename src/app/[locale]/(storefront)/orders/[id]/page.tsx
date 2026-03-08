@@ -106,7 +106,8 @@ export default function OrderDetailPage({
 }) {
   const { id } = use(params);
   const t = useTranslations("Orders");
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.roleCode === "admin";
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -128,7 +129,11 @@ export default function OrderDetailPage({
     }
   }, [isAuthenticated, loadOrder]);
 
-  if (!isAuthenticated || isLoading) {
+  if (!isAuthenticated || isAdmin) {
+    return null;
+  }
+
+  if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-16 min-h-screen flex justify-center items-center">
         <Loading size="lg" showText />

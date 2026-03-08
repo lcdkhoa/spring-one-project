@@ -31,8 +31,8 @@ export default async function ProductDetailPage({
   }
 
   const imageUrls = product.imageUrls ? product.imageUrls.split(",") : [];
-  const rating = product.rating ? Number(product.rating) : 4.8;
-  const ratingCount = product.ratingCount || 278;
+  const rating = product.rating ? Number(product.rating) : 0;
+  const ratingCount = product.ratingCount || 0;
 
   return (
     <div className="container mx-auto px-4 py-8 min-h-screen">

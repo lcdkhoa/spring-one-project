@@ -202,6 +202,8 @@
     "updateError": "Cập nhật giỏ hàng thất bại.",
     "removeError": "Xóa sản phẩm thất bại.",
     "loginRequired": "Vui lòng đăng nhập để thêm vào giỏ hàng.",
+    "adminCannotAddToCart": "Tài khoản admin không thể thêm sản phẩm vào giỏ hàng.",
+    "adminCannotPurchase": "Tài khoản admin không được phép mua hàng.",
     "selectAll": "Tất cả sản phẩm ({count} sản phẩm)",
     "unitPrice": "Đơn giá",
     "quantity": "Số lượng",
