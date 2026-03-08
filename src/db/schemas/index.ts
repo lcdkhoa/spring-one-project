@@ -5,6 +5,8 @@
 
 export * from "./roles.schema";
 export * from "./users.schema";
+export * from "./article-descriptions.schema";
+export * from "./articles.schema";
 export * from "./user-addresses.schema";
 export * from "./categories.schema";
 export * from "./product-descriptions.schema";

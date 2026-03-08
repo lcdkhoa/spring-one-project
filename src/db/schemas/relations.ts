@@ -10,6 +10,8 @@ import { relations } from "drizzle-orm";
 import { roles } from "./roles.schema";
 import { users } from "./users.schema";
 import { userAddresses } from "./user-addresses.schema";
+import { articleDescriptions } from "./article-descriptions.schema";
+import { articles } from "./articles.schema";
 import { categories } from "./categories.schema";
 import { productDescriptions } from "./product-descriptions.schema";
 import { products } from "./products.schema";
@@ -186,5 +188,38 @@ export const inventoryLogsRelations = relations(inventoryLogs, ({ one }) => ({
   createdByUser: one(users, {
     fields: [inventoryLogs.createdBy],
     references: [users.id],
+  }),
+}));
+
+// ── ARTICLE DESCRIPTIONS ───────────────────────────────────────────────────────
+export const articleDescriptionsRelations = relations(
+  articleDescriptions,
+  ({ one }) => ({
+    article: one(articles, {
+      fields: [articleDescriptions.id],
+      references: [articles.descriptionId],
+    }),
+  })
+);
+
+// ── ARTICLES ───────────────────────────────────────────────────────────────────
+export const articlesRelations = relations(articles, ({ one }) => ({
+  description: one(articleDescriptions, {
+    fields: [articles.descriptionId],
+    references: [articleDescriptions.id],
+  }),
+  author: one(users, {
+    fields: [articles.authorId],
+    references: [users.id],
+  }),
+  createdByUser: one(users, {
+    fields: [articles.createdBy],
+    references: [users.id],
+    relationName: "articlesCreatedBy",
+  }),
+  updatedByUser: one(users, {
+    fields: [articles.updatedBy],
+    references: [users.id],
+    relationName: "articlesUpdatedBy",
   }),
 }));

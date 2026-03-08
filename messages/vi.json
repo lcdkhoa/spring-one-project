@@ -43,6 +43,7 @@
     "profile": "Trang cá nhân",
     "productManagement": "Quản lí sản phẩm",
     "orderManagement": "Quản lí đơn hàng",
+    "articleManagement": "Quản lí bài viết",
     "myOrders": "Đơn hàng của tôi",
     "logout": "Đăng xuất",
     "logoutSuccess": "Đăng xuất thành công",
@@ -350,6 +351,90 @@
     "filterByStatus": "Lọc theo trạng thái",
     "filterByPayment": "Lọc theo thanh toán",
     "filterByDelivery": "Lọc theo vận chuyển"
+  },
+  "Articles": {
+    "title": "Bài viết",
+    "breadcrumbHome": "Trang chủ",
+    "articleCount": "({count} bài viết)",
+    "noArticles": "Không có bài viết nào.",
+    "readMore": "Đọc tiếp",
+    "searchPlaceholder": "Tìm kiếm bài viết...",
+    "search": "Tìm kiếm",
+    "noContent": "Bài viết chưa có nội dung.",
+    "contentLoadError": "Không thể tải nội dung bài viết.",
+    "backToArticles": "Quay lại Bài viết",
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau"
+    }
+  },
+  "ArticleManagement": {
+    "title": "Quản lí bài viết",
+    "addArticle": "Thêm bài viết",
+    "editArticle": "Sửa bài viết",
+    "deleteArticle": "Xóa bài viết",
+    "publish": "Đăng bài",
+    "unpublish": "Ẩn bài",
+    "searchPlaceholder": "Tìm kiếm bài viết...",
+    "search": "Tìm kiếm",
+    "noArticles": "Không có bài viết nào.",
+    "stats": "{articles} bài viết",
+    "paginationInfo": "{from}-{to} / {total}",
+    "tableHeaders": {
+      "image": "Ảnh",
+      "title": "Tiêu đề",
+      "excerpt": "Lời tựa",
+      "date": "Ngày tạo",
+      "status": "Trạng thái",
+      "actions": "Hành động"
+    },
+    "status": {
+      "published": "Đã đăng",
+      "draft": "Bản nháp"
+    },
+    "form": {
+      "title": "Tiêu đề",
+      "titlePlaceholder": "VD: Những lợi ích tuyệt vời của...",
+      "titleRequired": "Vui lòng nhập tiêu đề.",
+      "excerpt": "Lời tựa",
+      "excerptPlaceholder": "Tóm tắt ngắn gọn về nội dung bài viết...",
+      "excerptRequired": "Vui lòng nhập lời tựa.",
+      "image": "Ảnh bìa",
+      "imageHint": "Tối đa 1 ảnh (JPEG, PNG, WebP). Tối đa 5MB.",
+      "uploadImage": "Chọn ảnh bìa",
+      "content": "Nội dung (Markdown)",
+      "contentHint": "Tối đa 1 file (.md). Tối đa 2MB.",
+      "uploadContent": "Chọn file MD",
+      "contentUploaded": "Đã tải nội dung",
+      "isPublished": "Đăng công khai",
+      "submit": "Lưu",
+      "cancel": "Hủy",
+      "submitting": "Đang lưu..."
+    },
+    "confirmDelete": {
+      "title": "Xác nhận xóa bài viết",
+      "description": "Bạn có chắc muốn xóa bài viết \"{title}\"? Thao tác này không thể hoàn tác.",
+      "confirm": "Xóa",
+      "cancel": "Hủy"
+    },
+    "toast": {
+      "createSuccess": "Tạo bài viết thành công!",
+      "createError": "Tạo bài viết thất bại.",
+      "updateSuccess": "Cập nhật bài viết thành công!",
+      "updateError": "Cập nhật bài viết thất bại.",
+      "deleteSuccess": "Xóa bài viết thành công!",
+      "deleteError": "Xóa bài viết thất bại.",
+      "publishSuccess": "Đã đăng bài viết!",
+      "unpublishSuccess": "Đã ẩn bài viết.",
+      "uploadImageError": "Tải ảnh bìa thất bại.",
+      "uploadContentError": "Tải file nội dung thất bại.",
+      "contentUploaded": "Tải nội dung thành công!",
+      "loadError": "Không thể tải dữ liệu."
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau"
+    }
   },
   "Storefront": {
     "shopByCategory": "Danh mục sản phẩm",

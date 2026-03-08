@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { User, LogOut, Package, Loader2, ShoppingBag, ClipboardList } from "lucide-react";
+import { User, LogOut, Package, Loader2, ShoppingBag, ClipboardList, BookOpen } from "lucide-react";
 import { Link, useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
@@ -119,6 +119,15 @@ export function UserNav() {
               >
                 <ClipboardList className="mr-2 h-4 w-4" />
                 <span>{t("orderManagement")}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link
+                href="/articles/management"
+                className="w-full flex items-center text-muted-foreground"
+              >
+                <BookOpen className="mr-2 h-4 w-4" />
+                <span>{t("articleManagement")}</span>
               </Link>
             </DropdownMenuItem>
           </>

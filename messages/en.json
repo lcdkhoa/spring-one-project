@@ -43,6 +43,7 @@
     "profile": "Profile",
     "productManagement": "Product Management",
     "orderManagement": "Order Management",
+    "articleManagement": "Article Management",
     "myOrders": "My Orders",
     "logout": "Log out",
     "logoutSuccess": "Logged out successfully",
@@ -350,6 +351,90 @@
     "filterByStatus": "Filter by Status",
     "filterByPayment": "Filter by Payment",
     "filterByDelivery": "Filter by Delivery"
+  },
+  "Articles": {
+    "title": "Articles",
+    "breadcrumbHome": "Home",
+    "articleCount": "({count} articles)",
+    "noArticles": "No articles found.",
+    "readMore": "Read more",
+    "searchPlaceholder": "Search articles...",
+    "search": "Search",
+    "noContent": "This article has no content yet.",
+    "contentLoadError": "Failed to load article content.",
+    "backToArticles": "Back to Articles",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "ArticleManagement": {
+    "title": "Article Management",
+    "addArticle": "Add Article",
+    "editArticle": "Edit Article",
+    "deleteArticle": "Delete Article",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "searchPlaceholder": "Search articles...",
+    "search": "Search",
+    "noArticles": "No articles found.",
+    "stats": "{articles} articles",
+    "paginationInfo": "{from}-{to} / {total}",
+    "tableHeaders": {
+      "image": "Image",
+      "title": "Title",
+      "excerpt": "Excerpt",
+      "date": "Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. The wonderful benefits of...",
+      "titleRequired": "Please enter a title.",
+      "excerpt": "Excerpt",
+      "excerptPlaceholder": "A short summary of the article...",
+      "excerptRequired": "Please enter an excerpt.",
+      "image": "Cover Image",
+      "imageHint": "Max 1 image (JPEG, PNG, WebP). Max 5MB.",
+      "uploadImage": "Select cover image",
+      "content": "Content (Markdown)",
+      "contentHint": "Max 1 file (.md). Max 2MB.",
+      "uploadContent": "Select MD file",
+      "contentUploaded": "Content uploaded",
+      "isPublished": "Publish publicly",
+      "submit": "Save",
+      "cancel": "Cancel",
+      "submitting": "Saving..."
+    },
+    "confirmDelete": {
+      "title": "Confirm Delete Article",
+      "description": "Are you sure you want to delete the article \"{title}\"? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "createSuccess": "Article created successfully!",
+      "createError": "Failed to create article.",
+      "updateSuccess": "Article updated successfully!",
+      "updateError": "Failed to update article.",
+      "deleteSuccess": "Article deleted successfully!",
+      "deleteError": "Failed to delete article.",
+      "publishSuccess": "Article published!",
+      "unpublishSuccess": "Article unpublished.",
+      "uploadImageError": "Failed to upload cover image.",
+      "uploadContentError": "Failed to upload content file.",
+      "contentUploaded": "Content uploaded successfully!",
+      "loadError": "Failed to load data."
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "Storefront": {
     "shopByCategory": "Shop by Category",
