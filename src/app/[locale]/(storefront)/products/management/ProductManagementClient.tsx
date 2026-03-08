@@ -24,6 +24,7 @@ import {
   Package,
   ImagePlus,
   Video,
+  FileText,
   X,
   Loader2,
 } from "lucide-react";
@@ -35,6 +36,11 @@ interface Category {
   code: string;
   name: string;
   isActive: boolean;
+}
+
+interface ProductDescription {
+  id: string;
+  contentId: string;
 }
 
 interface Product {
@@ -51,6 +57,8 @@ interface Product {
   weight: string | null;
   isActive: boolean;
   categoryId: string;
+  descriptionId: string | null;
+  description: ProductDescription | null;
   category: Category;
 }
 
@@ -67,6 +75,7 @@ interface ProductForm {
   isActive: boolean;
   imageUrls: string;
   videoUrl: string;
+  descriptionContentId: string;
 }
 
 const EMPTY_FORM: ProductForm = {
@@ -82,6 +91,7 @@ const EMPTY_FORM: ProductForm = {
   isActive: true,
   imageUrls: "",
   videoUrl: "",
+  descriptionContentId: "",
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -170,10 +180,12 @@ function ProductFormDialog({
   const [form, setForm] = useState<ProductForm>(EMPTY_FORM);
   const [imagePublicIds, setImagePublicIds] = useState<string[]>([]);
   const [videoPublicId, setVideoPublicId] = useState<string>("");
+  const [descriptionContentId, setDescriptionContentId] = useState<string>("");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
+  const descInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (editingProduct) {
@@ -192,6 +204,8 @@ function ProductFormDialog({
         isActive: editingProduct.isActive,
         imageUrls: editingProduct.imageUrls || "",
         videoUrl: editingProduct.videoUrl || "",
+        descriptionContentId:
+          editingProduct.description?.contentId || "",
       });
       setImagePublicIds(
         editingProduct.imageUrls
@@ -199,10 +213,14 @@ function ProductFormDialog({
           : []
       );
       setVideoPublicId(editingProduct.videoUrl || "");
+      setDescriptionContentId(
+        editingProduct.description?.contentId || ""
+      );
     } else {
       setForm(EMPTY_FORM);
       setImagePublicIds([]);
       setVideoPublicId("");
+      setDescriptionContentId("");
     }
   }, [editingProduct, open]);
 
@@ -278,6 +296,32 @@ function ProductFormDialog({
     setImagePublicIds((prev) => prev.filter((p) => p !== id));
   };
 
+  const handleUploadDescription = async (file: File) => {
+    const fd = new FormData();
+    fd.append("description", file);
+
+    setUploading(true);
+    try {
+      const res = await fetch("/api/admin/products/upload-description", {
+        method: "POST",
+        body: fd,
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || t("toast.uploadDescError"));
+      }
+      const { data } = await res.json();
+      setDescriptionContentId(data.contentId);
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : t("toast.uploadDescError")
+      );
+    } finally {
+      setUploading(false);
+      if (descInputRef.current) descInputRef.current.value = "";
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -306,6 +350,7 @@ function ProductFormDialog({
         isActive: form.isActive,
         imageUrls: imagePublicIds.join(",") || null,
         videoUrl: videoPublicId || null,
+        descriptionContentId: descriptionContentId || null,
       };
 
       if (editingProduct) {
@@ -583,6 +628,54 @@ function ProductFormDialog({
               className="hidden"
               onChange={(e) => {
                 if (e.target.files?.[0]) handleUploadVideo(e.target.files[0]);
+              }}
+            />
+          </div>
+
+          {/* Markdown Description Upload */}
+          <div>
+            <label className="text-sm font-medium mb-1 block">
+              {t("form.description")}
+            </label>
+            <p className="text-xs text-muted-foreground mb-2">
+              {t("form.descriptionHint")}
+            </p>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={uploading || !!descriptionContentId}
+                onClick={() => descInputRef.current?.click()}
+              >
+                <FileText className="h-4 w-4 mr-1" />
+                {t("form.uploadDescription")}
+              </Button>
+              {uploading && !descriptionContentId && (
+                <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+              )}
+              {descriptionContentId && (
+                <div className="flex items-center gap-1 px-2 py-1 bg-emerald-500/10 text-emerald-600 rounded text-xs">
+                  <FileText className="h-3 w-3" />
+                  <span>{t("form.descriptionUploaded")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setDescriptionContentId("")}
+                    className="ml-1 text-destructive cursor-pointer"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              )}
+            </div>
+            <input
+              ref={descInputRef}
+              type="file"
+              accept=".md,.markdown"
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files?.[0])
+                  handleUploadDescription(e.target.files[0]);
               }}
             />
           </div>

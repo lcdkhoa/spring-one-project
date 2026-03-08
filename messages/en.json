@@ -99,8 +99,8 @@
     "availableLong": "{count} products available",
     "subtotal": "Subtotal",
     "defaultDescription": "{name} is a high-quality product, optimally designed for a perfect user experience.",
-    "updatingDescription": "Product details are being updated based on contentId {id}...",
-    "noDescription": "There is no detailed description for this product yet."
+    "noDescription": "There is no detailed description for this product yet.",
+    "descriptionLoadError": "Failed to load product description."
   },
   "ProductManagement": {
     "title": "Product Management",
@@ -148,6 +148,10 @@
       "imagesHint": "Max 5 images (JPEG, PNG, WebP). Each image max 5MB.",
       "video": "Product Video",
       "videoHint": "Max 1 video (MP4, WebM). Max 100MB.",
+      "description": "Product Description (Markdown)",
+      "descriptionHint": "Max 1 file (.md). Max 2MB.",
+      "uploadDescription": "Choose MD File",
+      "descriptionUploaded": "Description uploaded",
       "uploadImages": "Choose Images",
       "uploadVideo": "Choose Video",
       "submit": "Save",
@@ -169,6 +173,7 @@
       "deleteSuccess": "Product deleted successfully!",
       "deleteError": "Failed to delete product.",
       "uploadError": "Failed to upload media.",
+      "uploadDescError": "Failed to upload description file.",
       "maxImages": "Maximum 5 images reached.",
       "invalidJson": "Invalid JSON specifications.",
       "loadError": "Failed to load data."

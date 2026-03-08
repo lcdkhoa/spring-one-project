@@ -3,6 +3,7 @@ import { getProductById } from "@/app/api/products/services/products.service";
 import { Breadcrumbs } from "@/components/storefront/Breadcrumbs";
 import { ProductGallery } from "@/components/storefront/ProductGallery";
 import { ProductActions } from "@/components/storefront/ProductActions";
+import { ProductDescriptionRenderer } from "@/components/storefront/ProductDescriptionRenderer";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Star, ShieldCheck } from "lucide-react";
 import { formatPrice } from "@/lib/format";
@@ -147,18 +148,12 @@ export default async function ProductDetailPage({
         <h2 className="text-xl font-bold text-gray-900 mb-6 uppercase bg-gray-50 p-4 rounded-xl">
           {t("productDescription")}
         </h2>
-        <div className="prose prose-sm md:prose-base max-w-none text-gray-700">
-          <p>{t("defaultDescription", { name: product.name })}</p>
-          {product.description?.contentId ? (
-            <p className="mt-4">
-              {t("updatingDescription", {
-                id: product.description.contentId,
-              })}
-            </p>
-          ) : (
-            <p className="mt-4 italic text-gray-500">{t("noDescription")}</p>
-          )}
-        </div>
+        <ProductDescriptionRenderer
+          contentId={product.description?.contentId ?? null}
+          fallbackText={t("defaultDescription", { name: product.name })}
+          noDescriptionText={t("noDescription")}
+          errorText={t("descriptionLoadError")}
+        />
       </div>
     </div>
   );

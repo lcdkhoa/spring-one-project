@@ -6,6 +6,7 @@ import {
   countProducts,
   createProduct,
 } from "@/app/api/products/services/products.service";
+import { createDescription } from "@/app/api/products/services/product-descriptions";
 
 const QuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -27,6 +28,7 @@ const ProductSchema = z.object({
   specs: z.record(z.string(), z.unknown()).optional().nullable(),
   weight: z.coerce.number().min(0).optional().nullable(),
   isActive: z.boolean().default(true),
+  descriptionContentId: z.string().uuid().nullable().optional(),
 });
 
 export async function GET(request: NextRequest) {
@@ -52,7 +54,14 @@ export async function GET(request: NextRequest) {
     const offset = (page - 1) * limit;
 
     const [items, total] = await Promise.all([
-      getProducts({ categoryId, search, limit, offset, activeOnly: false }),
+      getProducts({
+        categoryId,
+        search,
+        limit,
+        offset,
+        activeOnly: false,
+        includeDescription: true,
+      }),
       countProducts({ categoryId, search, activeOnly: false }),
     ]);
 
@@ -98,6 +107,15 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Create product_description record if MD content was uploaded
+    let descriptionId: string | undefined;
+    if (data.descriptionContentId) {
+      const desc = await createDescription({
+        contentId: data.descriptionContentId,
+      });
+      descriptionId = desc.id;
+    }
+
     const product = await createProduct({
       sku: data.sku,
       code: data.code,
@@ -111,6 +129,7 @@ export async function POST(request: NextRequest) {
       specs: data.specs || null,
       weight: data.weight ? data.weight.toString() : null,
       isActive: data.isActive,
+      descriptionId,
       createdBy: payload.userId,
       updatedBy: payload.userId,
     });

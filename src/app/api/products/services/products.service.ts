@@ -8,6 +8,7 @@ export interface GetProductsOptions {
   search?: string;
   limit?: number;
   offset?: number;
+  includeDescription?: boolean;
 }
 
 export async function getProducts(opts: GetProductsOptions = {}) {
@@ -17,6 +18,7 @@ export async function getProducts(opts: GetProductsOptions = {}) {
     search,
     limit = 20,
     offset = 0,
+    includeDescription = false,
   } = opts;
 
   return db.query.products.findMany({
@@ -27,7 +29,10 @@ export async function getProducts(opts: GetProductsOptions = {}) {
       if (search) conditions.push(_ilike(p.name, `%${search}%`));
       return conditions.length > 0 ? _and(...conditions) : undefined;
     },
-    with: { category: true },
+    with: {
+      category: true,
+      ...(includeDescription ? { description: true } : {}),
+    },
     limit,
     offset,
     orderBy: (p, { desc }) => [desc(p.createdAt)],

@@ -99,8 +99,8 @@
     "availableLong": "{count} sản phẩm có sẵn",
     "subtotal": "Tạm tính",
     "defaultDescription": "{name} là sản phẩm chất lượng cao, thiết kế tối ưu cho trải nghiệm người dùng hoàn hảo.",
-    "updatingDescription": "Chi tiết sản phẩm đang được cập nhật thêm dựa trên contentId {id}...",
-    "noDescription": "Chưa có mô tả chi tiết cho sản phẩm này."
+    "noDescription": "Chưa có mô tả chi tiết cho sản phẩm này.",
+    "descriptionLoadError": "Không thể tải mô tả sản phẩm."
   },
   "ProductManagement": {
     "title": "Quản lí sản phẩm",
@@ -148,6 +148,10 @@
       "imagesHint": "Tối đa 5 ảnh (JPEG, PNG, WebP). Mỗi ảnh tối đa 5MB.",
       "video": "Video sản phẩm",
       "videoHint": "Tối đa 1 video (MP4, WebM). Tối đa 100MB.",
+      "description": "Mô tả sản phẩm (Markdown)",
+      "descriptionHint": "Tối đa 1 file (.md). Tối đa 2MB.",
+      "uploadDescription": "Chọn file MD",
+      "descriptionUploaded": "Đã tải mô tả",
       "uploadImages": "Chọn ảnh",
       "uploadVideo": "Chọn video",
       "submit": "Lưu",
@@ -169,6 +173,7 @@
       "deleteSuccess": "Xóa sản phẩm thành công!",
       "deleteError": "Xóa sản phẩm thất bại.",
       "uploadError": "Tải ảnh/video thất bại.",
+      "uploadDescError": "Tải file mô tả thất bại.",
       "maxImages": "Đã đủ 5 ảnh tối đa.",
       "invalidJson": "Thông số JSON không hợp lệ.",
       "loadError": "Không thể tải dữ liệu."

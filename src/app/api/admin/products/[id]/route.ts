@@ -6,6 +6,11 @@ import {
   updateProduct,
   deleteProduct,
 } from "@/app/api/products/services/products.service";
+import {
+  createDescription,
+  updateDescription,
+  deleteDescription,
+} from "@/app/api/products/services/product-descriptions";
 
 const UpdateProductSchema = z.object({
   sku: z.string().min(1).optional(),
@@ -20,6 +25,7 @@ const UpdateProductSchema = z.object({
   specs: z.record(z.string(), z.unknown()).optional().nullable(),
   weight: z.coerce.number().min(0).optional().nullable(),
   isActive: z.boolean().optional(),
+  descriptionContentId: z.string().uuid().nullable().optional(),
 });
 
 interface RouteContext {
@@ -57,13 +63,42 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       }
     }
 
+    // Handle description linking
+    let descriptionId: string | null | undefined;
+    if (data.descriptionContentId !== undefined) {
+      if (data.descriptionContentId) {
+        if (existing.descriptionId) {
+          await updateDescription(existing.descriptionId, {
+            contentId: data.descriptionContentId,
+          });
+        } else {
+          const desc = await createDescription({
+            contentId: data.descriptionContentId,
+          });
+          descriptionId = desc.id;
+        }
+      } else {
+        // Remove description
+        descriptionId = null;
+        if (existing.descriptionId) {
+          await deleteDescription(existing.descriptionId);
+        }
+      }
+    }
+
+    const { descriptionContentId: _, ...productFields } = data;
+
     const updated = await updateProduct(id, {
-      ...data,
-      price: data.price !== undefined ? data.price.toString() : undefined,
+      ...productFields,
+      ...(descriptionId !== undefined ? { descriptionId } : {}),
+      price:
+        productFields.price !== undefined
+          ? productFields.price.toString()
+          : undefined,
       weight:
-        data.weight !== undefined
-          ? data.weight !== null
-            ? data.weight.toString()
+        productFields.weight !== undefined
+          ? productFields.weight !== null
+            ? productFields.weight.toString()
             : null
           : undefined,
       updatedBy: payload.userId,
