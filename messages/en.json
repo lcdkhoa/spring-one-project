@@ -473,6 +473,26 @@
       "admin": "Administrator"
     },
     "loginRequired": "Please log in to view this page.",
+    "addressSection": "Address Book",
+    "addAddress": "Add Address",
+    "editAddress": "Edit Address",
+    "noAddresses": "You have no saved addresses yet.",
+    "defaultBadge": "Default",
+    "setDefault": "Set as Default",
+    "recipientName": "Recipient Name",
+    "recipientNamePlaceholder": "e.g. John Doe",
+    "addressPhone": "Phone Number",
+    "addressPhonePlaceholder": "e.g. 0912345678",
+    "addressLine": "Address",
+    "addressLinePlaceholder": "Street, ward/commune",
+    "district": "District",
+    "districtPlaceholder": "Enter district",
+    "province": "Province/City",
+    "provincePlaceholder": "Enter province/city",
+    "setAsDefault": "Set as default address",
+    "confirmDelete": "Confirm delete this address?",
+    "confirmDeleteYes": "Delete",
+    "confirmDeleteNo": "Cancel",
     "toast": {
       "loadError": "Failed to load profile.",
       "updateSuccess": "Profile updated successfully!",
@@ -483,7 +503,15 @@
       "avatarTypeError": "Invalid image format. Allowed: JPEG, PNG, WebP.",
       "passwordSuccess": "Password changed successfully!",
       "passwordError": "Failed to change password.",
-      "passwordMismatch": "Passwords do not match."
+      "passwordMismatch": "Passwords do not match.",
+      "addressAddSuccess": "Address added successfully!",
+      "addressAddError": "Failed to add address.",
+      "addressUpdateSuccess": "Address updated successfully!",
+      "addressUpdateError": "Failed to update address.",
+      "addressDeleteSuccess": "Address deleted successfully!",
+      "addressDeleteError": "Failed to delete address.",
+      "addressSetDefaultSuccess": "Default address updated!",
+      "addressSetDefaultError": "Failed to update default address."
     }
   },
   "Storefront": {

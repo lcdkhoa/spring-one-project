@@ -473,6 +473,26 @@
       "admin": "Quản trị viên"
     },
     "loginRequired": "Vui lòng đăng nhập để xem trang này.",
+    "addressSection": "Sổ địa chỉ",
+    "addAddress": "Thêm địa chỉ",
+    "editAddress": "Sửa địa chỉ",
+    "noAddresses": "Bạn chưa có địa chỉ nào.",
+    "defaultBadge": "Mặc định",
+    "setDefault": "Đặt mặc định",
+    "recipientName": "Tên người nhận",
+    "recipientNamePlaceholder": "VD: Nguyễn Văn A",
+    "addressPhone": "Số điện thoại",
+    "addressPhonePlaceholder": "VD: 0912345678",
+    "addressLine": "Địa chỉ",
+    "addressLinePlaceholder": "Số nhà, đường, phường/xã",
+    "district": "Quận/Huyện",
+    "districtPlaceholder": "Nhập quận/huyện",
+    "province": "Tỉnh/Thành phố",
+    "provincePlaceholder": "Nhập tỉnh/thành phố",
+    "setAsDefault": "Đặt làm địa chỉ mặc định",
+    "confirmDelete": "Xác nhận xóa địa chỉ này?",
+    "confirmDeleteYes": "Xóa",
+    "confirmDeleteNo": "Hủy",
     "toast": {
       "loadError": "Không thể tải thông tin hồ sơ.",
       "updateSuccess": "Cập nhật hồ sơ thành công!",
@@ -483,7 +503,15 @@
       "avatarTypeError": "Định dạng ảnh không hợp lệ. Cho phép: JPEG, PNG, WebP.",
       "passwordSuccess": "Đổi mật khẩu thành công!",
       "passwordError": "Đổi mật khẩu thất bại.",
-      "passwordMismatch": "Mật khẩu xác nhận không khớp."
+      "passwordMismatch": "Mật khẩu xác nhận không khớp.",
+      "addressAddSuccess": "Thêm địa chỉ thành công!",
+      "addressAddError": "Thêm địa chỉ thất bại.",
+      "addressUpdateSuccess": "Cập nhật địa chỉ thành công!",
+      "addressUpdateError": "Cập nhật địa chỉ thất bại.",
+      "addressDeleteSuccess": "Xóa địa chỉ thành công!",
+      "addressDeleteError": "Xóa địa chỉ thất bại.",
+      "addressSetDefaultSuccess": "Đã đặt làm địa chỉ mặc định!",
+      "addressSetDefaultError": "Cập nhật địa chỉ mặc định thất bại."
     }
   },
   "Storefront": {
