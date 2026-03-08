@@ -1,4 +1,4 @@
-import { and, eq, lte, gte } from "drizzle-orm";
+import { and, eq, sql, or, isNull, lte, gte } from "drizzle-orm";
 import { db } from "@/db";
 import { promotions, type NewPromotion } from "@/db/schemas";
 
@@ -24,6 +24,11 @@ export async function getPromotionByCode(code: string) {
 
 /**
  * Returns a promotion that is valid right now for a given order amount.
+ *
+ * Date logic:
+ *  - NULL startDate → no "available from" restriction (active immediately)
+ *  - NULL endDate   → no expiry (valid indefinitely)
+ *  - Both NULL      → always valid (no time restriction)
  */
 export async function getValidPromotion(code: string, orderAmount: number) {
   const now = new Date();
@@ -31,8 +36,10 @@ export async function getValidPromotion(code: string, orderAmount: number) {
     where: and(
       eq(promotions.code, code),
       eq(promotions.isActive, true),
-      lte(promotions.startDate, now),
-      gte(promotions.endDate, now)
+      // startDate check: NULL means no restriction, otherwise must be <= now
+      or(isNull(promotions.startDate), lte(promotions.startDate, now)),
+      // endDate check: NULL means no expiry, otherwise must be >= now
+      or(isNull(promotions.endDate), gte(promotions.endDate, now))
     ),
   });
 }
@@ -64,7 +71,7 @@ export async function incrementUsage(id: string) {
   const [promotion] = await db
     .update(promotions)
     .set({
-      usageCount: db.$count(promotions, eq(promotions.id, id)),
+      usageCount: sql`${promotions.usageCount} + 1`,
       updatedAt: new Date(),
     })
     .where(eq(promotions.id, id))

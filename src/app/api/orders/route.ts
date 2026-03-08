@@ -5,7 +5,14 @@ import { createOrder, getOrdersByUser } from "./services/orders.service";
 import { getCartByUser } from "@/app/api/carts/services/cart.service";
 import { removeCartItem } from "@/app/api/carts/services/cart-items.service";
 import { getPaymentMethodById } from "@/app/api/payments/services/payment-methods.service";
-import { getValidPromotion } from "@/app/api/promotions/services/promotions.service";
+import {
+  getValidPromotion,
+  incrementUsage,
+} from "@/app/api/promotions/services/promotions.service";
+import {
+  hasUserUsedPromotion,
+  createUsage,
+} from "@/app/api/promotions/services/promotion-usages.service";
 import {
   getProductById,
   updateStock,
@@ -151,6 +158,14 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      const alreadyUsed = await hasUserUsedPromotion(payload.userId, promo.id);
+      if (alreadyUsed) {
+        return NextResponse.json(
+          { error: "You have already used this promotion code" },
+          { status: 400 }
+        );
+      }
+
       if (promo.discountType === "percentage") {
         totalDiscount = totalAmount * (Number(promo.discountValue) / 100);
         if (promo.maxDiscount) {
@@ -203,6 +218,18 @@ export async function POST(request: NextRequest) {
     // Remove only the ordered items from cart
     for (const item of selectedItems) {
       await removeCartItem(item.id);
+    }
+
+    // Track promotion usage and increment counter
+    if (promotionId) {
+      await Promise.all([
+        incrementUsage(promotionId),
+        createUsage({
+          promotionId,
+          userId: payload.userId,
+          orderId: order.id,
+        }),
+      ]);
     }
 
     return NextResponse.json({ data: order }, { status: 201 });

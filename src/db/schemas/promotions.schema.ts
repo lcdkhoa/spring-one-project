@@ -27,8 +27,10 @@ export const promotions = pgTable(
     }).default("0"),
     usageLimit: integer("usage_limit"), // NULL = unlimited
     usageCount: integer("usage_count").notNull().default(0),
-    startDate: timestamp("start_date", { withTimezone: true }).notNull(),
-    endDate: timestamp("end_date", { withTimezone: true }).notNull(),
+    // NULL startDate = no "available from" restriction (active immediately)
+    // NULL endDate   = no expiry (valid indefinitely)
+    startDate: timestamp("start_date", { withTimezone: true }),
+    endDate: timestamp("end_date", { withTimezone: true }),
     isActive: boolean("is_active").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()

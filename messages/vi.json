@@ -44,6 +44,7 @@
     "productManagement": "Quản lí sản phẩm",
     "orderManagement": "Quản lí đơn hàng",
     "articleManagement": "Quản lí bài viết",
+    "promotionManagement": "Quản lí mã giảm giá",
     "myOrders": "Đơn hàng của tôi",
     "logout": "Đăng xuất",
     "logoutSuccess": "Đăng xuất thành công",
@@ -519,6 +520,88 @@
       "addressDeleteError": "Xóa địa chỉ thất bại.",
       "addressSetDefaultSuccess": "Đã đặt làm địa chỉ mặc định!",
       "addressSetDefaultError": "Cập nhật địa chỉ mặc định thất bại."
+    }
+  },
+  "PromotionManagement": {
+    "title": "Quản lý mã giảm giá",
+    "stats": "Tổng cộng {total} mã giảm giá",
+    "createPromotion": "Tạo mã mới",
+    "tableHeaders": {
+      "code": "Mã",
+      "type": "Loại",
+      "value": "Giá trị",
+      "minOrder": "Đơn tối thiểu",
+      "usage": "Đã dùng",
+      "validity": "Thời hạn",
+      "status": "Trạng thái",
+      "actions": "Hành động"
+    },
+    "discountTypes": {
+      "percentage": "Phần trăm (%)",
+      "fixed": "Số tiền cố định (đ)"
+    },
+    "promoStatus": {
+      "active": "Đang hoạt động",
+      "inactive": "Tắt",
+      "expired": "Hết hạn",
+      "upcoming": "Sắp diễn ra"
+    },
+    "filterAll": "Tất cả",
+    "filterActive": "Đang hoạt động",
+    "filterInactive": "Đã tắt",
+    "noPromotions": "Không có mã giảm giá nào.",
+    "createDialog": {
+      "title": "Tạo mã giảm giá mới"
+    },
+    "editDialog": {
+      "title": "Chỉnh sửa mã giảm giá"
+    },
+    "fields": {
+      "code": "Mã giảm giá",
+      "codePlaceholder": "VD: SUMMER20",
+      "discountType": "Loại giảm giá",
+      "discountValue": "Giá trị giảm",
+      "discountValueHintPercent": "Nhập giá trị từ 1 đến 100",
+      "discountValueHintFixed": "Nhập số tiền giảm cố định (đ)",
+      "maxDiscount": "Giảm tối đa",
+      "maxDiscountPlaceholder": "Tùy chọn – để trống nếu không giới hạn",
+      "minOrderAmount": "Đơn hàng tối thiểu",
+      "minOrderAmountPlaceholder": "0 = không yêu cầu tối thiểu",
+      "usageLimit": "Giới hạn sử dụng",
+      "usageLimitPlaceholder": "Để trống = không giới hạn",
+      "startDate": "Ngày bắt đầu",
+      "startDateHint": "để trống = không giới hạn bắt đầu",
+      "endDate": "Ngày kết thúc",
+      "endDateHint": "để trống = không hết hạn",
+      "isActive": "Kích hoạt"
+    },
+    "unlimited": "Không giới hạn",
+    "usageOf": "{count} / {limit}",
+    "usageUnlimited": "{count} / ∞",
+    "validityNoExpiry": "Không có hạn",
+    "validityFrom": "Từ {date}",
+    "validityUntil": "Đến {date}",
+    "validityRange": "{start} → {end}",
+    "warningNoExpiry": "⚠ Mã này không có ngày hết hạn và không giới hạn số lần dùng — mọi người dùng đều có thể sử dụng mãi mãi.",
+    "deleteDialog": {
+      "title": "Xóa mã giảm giá",
+      "description": "Bạn có chắc muốn xóa mã \"{code}\"? Hành động này không thể hoàn tác.",
+      "confirm": "Xóa",
+      "cancel": "Hủy"
+    },
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "toast": {
+      "loadError": "Tải danh sách mã giảm giá thất bại.",
+      "createSuccess": "Tạo mã giảm giá thành công!",
+      "createError": "Tạo mã giảm giá thất bại.",
+      "updateSuccess": "Cập nhật mã giảm giá thành công!",
+      "updateError": "Cập nhật mã giảm giá thất bại.",
+      "deleteSuccess": "Xóa mã giảm giá thành công!",
+      "deleteError": "Xóa mã giảm giá thất bại.",
+      "codeExists": "Mã giảm giá này đã tồn tại."
     }
   },
   "Storefront": {

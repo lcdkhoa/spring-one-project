@@ -44,6 +44,7 @@
     "productManagement": "Product Management",
     "orderManagement": "Order Management",
     "articleManagement": "Article Management",
+    "promotionManagement": "Promotion Management",
     "myOrders": "My Orders",
     "logout": "Log out",
     "logoutSuccess": "Logged out successfully",
@@ -519,6 +520,88 @@
       "addressDeleteError": "Failed to delete address.",
       "addressSetDefaultSuccess": "Default address updated!",
       "addressSetDefaultError": "Failed to update default address."
+    }
+  },
+  "PromotionManagement": {
+    "title": "Promotion Management",
+    "stats": "{total} promotions total",
+    "createPromotion": "Create Promotion",
+    "tableHeaders": {
+      "code": "Code",
+      "type": "Type",
+      "value": "Value",
+      "minOrder": "Min Order",
+      "usage": "Usage",
+      "validity": "Validity",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "discountTypes": {
+      "percentage": "Percentage (%)",
+      "fixed": "Fixed Amount (đ)"
+    },
+    "promoStatus": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "expired": "Expired",
+      "upcoming": "Upcoming"
+    },
+    "filterAll": "All Promotions",
+    "filterActive": "Active Only",
+    "filterInactive": "Inactive Only",
+    "noPromotions": "No promotions found.",
+    "createDialog": {
+      "title": "Create New Promotion"
+    },
+    "editDialog": {
+      "title": "Edit Promotion"
+    },
+    "fields": {
+      "code": "Promotion Code",
+      "codePlaceholder": "e.g. SUMMER20",
+      "discountType": "Discount Type",
+      "discountValue": "Discount Value",
+      "discountValueHintPercent": "Enter a value from 1 to 100",
+      "discountValueHintFixed": "Enter the fixed discount amount (đ)",
+      "maxDiscount": "Maximum Discount Amount",
+      "maxDiscountPlaceholder": "Optional – leave blank for no cap",
+      "minOrderAmount": "Minimum Order Amount",
+      "minOrderAmountPlaceholder": "0 = no minimum",
+      "usageLimit": "Usage Limit",
+      "usageLimitPlaceholder": "Leave blank for unlimited",
+      "startDate": "Start Date",
+      "startDateHint": "leave blank = no restriction",
+      "endDate": "End Date",
+      "endDateHint": "leave blank = no expiry",
+      "isActive": "Active"
+    },
+    "unlimited": "Unlimited",
+    "usageOf": "{count} / {limit}",
+    "usageUnlimited": "{count} / ∞",
+    "validityNoExpiry": "No expiry",
+    "validityFrom": "From {date}",
+    "validityUntil": "Until {date}",
+    "validityRange": "{start} → {end}",
+    "warningNoExpiry": "⚠ This promotion has no expiry date and no usage limit — it is permanently accessible to all users.",
+    "deleteDialog": {
+      "title": "Delete Promotion",
+      "description": "Are you sure you want to delete the promotion code \"{code}\"? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "toast": {
+      "loadError": "Failed to load promotions.",
+      "createSuccess": "Promotion created successfully!",
+      "createError": "Failed to create promotion.",
+      "updateSuccess": "Promotion updated successfully!",
+      "updateError": "Failed to update promotion.",
+      "deleteSuccess": "Promotion deleted successfully!",
+      "deleteError": "Failed to delete promotion.",
+      "codeExists": "Promotion code already exists."
     }
   },
   "Storefront": {

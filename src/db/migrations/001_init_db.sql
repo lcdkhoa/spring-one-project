@@ -117,8 +117,8 @@ CREATE TABLE "promotions" (
 	"min_order_amount" numeric(12, 2) DEFAULT '0',
 	"usage_limit" integer,
 	"usage_count" integer DEFAULT 0 NOT NULL,
-	"start_date" timestamp with time zone NOT NULL,
-	"end_date" timestamp with time zone NOT NULL,
+	"start_date" timestamp with time zone,
+	"end_date" timestamp with time zone,
 	"is_active" boolean DEFAULT true NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
