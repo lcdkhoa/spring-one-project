@@ -49,6 +49,13 @@
     "logoutSuccess": "Đăng xuất thành công",
     "logoutError": "Có lỗi xảy ra khi đăng xuất"
   },
+  "Contact": {
+    "pageTitle": "Liên hệ với chúng tôi",
+    "description": "Hãy liên hệ khi bạn cần hỗ trợ đơn hàng hoặc thắc mắc.",
+    "addressLabel": "Địa chỉ",
+    "phoneLabel": "Điện thoại",
+    "emailLabel": "Email"
+  },
   "Footer": {
     "aboutTitle": "Về chúng tôi",
     "aboutDescription": "Cửa hàng cung cấp các linh kiện điện tử hiện đại, module và bộ kit DIY. Chúng tôi mang đến những linh kiện chất lượng cao cho các dự án kỹ thuật sáng tạo của bạn.",

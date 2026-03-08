@@ -74,12 +74,6 @@ export function Header() {
             {t("articles")}
           </Link>
           <Link
-            href="/about"
-            className="hover:text-foreground transition-colors"
-          >
-            {t("aboutUs")}
-          </Link>
-          <Link
             href="/contact"
             className="hover:text-foreground transition-colors"
           >

@@ -57,14 +57,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/about"
-                  className="hover:text-primary transition-colors"
-                >
-                  {c("aboutUs")}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/contact"
                   className="hover:text-primary transition-colors"
                 >
@@ -102,14 +94,6 @@ export function Footer() {
                   className="hover:text-primary transition-colors"
                 >
                   {t("faq")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="hover:text-primary transition-colors"
-                >
-                  {t("termsOfService")}
                 </Link>
               </li>
             </ul>

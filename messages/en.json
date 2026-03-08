@@ -49,6 +49,13 @@
     "logoutSuccess": "Logged out successfully",
     "logoutError": "An error occurred during logout"
   },
+  "Contact": {
+    "pageTitle": "Contact Us",
+    "description": "Get in touch with us. We're here to help with your orders and inquiries.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email"
+  },
   "Footer": {
     "aboutTitle": "About Us",
     "aboutDescription": "Your one-stop shop for modern electronic components, modules, and DIY kits. We provide high-quality parts for your creative technical projects.",
