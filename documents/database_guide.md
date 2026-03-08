@@ -1,154 +1,121 @@
-# Tương tác với Database bằng Drizzle ORM và Supabase
+# Tương tác với Database: Drizzle ORM và PostgreSQL
 
-Dự án này sử dụng mô hình kết hợp giữa **Drizzle ORM** (để query/mutate data thông qua PostgreSQL) và **Supabase Client** (để thực hiện các tác vụ Authentication, Storage, v.v.).
-
-Tài liệu này sẽ hướng dẫn bạn cách sử dụng Database đúng chuẩn trong dự án theo cấu hình hiện tại.
+Dự án dùng **Drizzle ORM** kết nối trực tiếp **PostgreSQL** (biến môi trường `DATABASE_URI`) cho mọi thao tác dữ liệu. Không dùng Supabase cho database; Auth là JWT (cookie) do API tự quản lý. Media (ảnh, file) upload lên **Cloudinary** qua các API route.
 
 ## 1. Cấu trúc thư mục
 
 ```text
 src/
 ├── db/
-│   ├── index.ts        # Instance kết nối Drizzle ORM chính thức
-│   ├── schema.ts       # Định nghĩa các bảng (tables), relations
-│   └── migrations/     # Thư mục chứa file SQL để migrate (được sinh tự động)
-├── lib/
-│   └── supabase/       # Khởi tạo Supabase client dùng cho Auth/Storage (Client & Server)
+│   ├── index.ts           # Export instance Drizzle (drizzle(client, { schema }))
+│   ├── schemas/           # Định nghĩa bảng (từng file theo domain)
+│   │   ├── index.ts       # Barrel export tất cả schema + relations
+│   │   ├── relations.ts   # Quan hệ giữa các bảng (Drizzle relational query)
+│   │   ├── roles.schema.ts
+│   │   ├── users.schema.ts
+│   │   ├── user-addresses.schema.ts
+│   │   ├── categories.schema.ts
+│   │   ├── product-descriptions.schema.ts
+│   │   ├── products.schema.ts
+│   │   ├── reviews.schema.ts
+│   │   ├── inventory-logs.schema.ts
+│   │   ├── payment-methods.schema.ts
+│   │   ├── promotions.schema.ts
+│   │   ├── promotion-usages.schema.ts
+│   │   ├── orders.schema.ts
+│   │   ├── order-status-logs.schema.ts
+│   │   ├── order-items.schema.ts
+│   │   ├── cart.schema.ts
+│   │   ├── cart-items.schema.ts
+│   │   ├── article-descriptions.schema.ts
+│   │   └── articles.schema.ts
+│   └── migrations/        # File SQL migration (drizzle-kit generate)
+│       ├── meta/
+│       └── *.sql
 └── app/
-    └── api/            # API endpoints (như /api/health)
+    └── api/               # Route Handlers gọi db từ @/db
 ```
 
 ## 2. Làm việc với Schema (Drizzle)
 
-Toàn bộ bảng và cấu trúc của cơ sở dữ liệu sẽ được quản lý bằng code TypeScript. Drizzle cho phép định nghĩa loại dữ liệu mạnh mẽ từ schema.
+Schema được định nghĩa bằng TypeScript trong `src/db/schemas/`. Mỗi file thường export: bảng (table) và type `*Select` / `*Insert` (infer từ Drizzle).
 
-### Định nghĩa bảng mới
+### Thêm / sửa bảng
 
-Mở file `src/db/schema.ts` và thêm định nghĩa:
+- Thêm hoặc sửa file trong `src/db/schemas/*.schema.ts` (vd. `pgTable("table_name", { ... })`).
+- Export bảng mới trong `src/db/schemas/index.ts` nếu cần.
+- Định nghĩa relation trong `src/db/schemas/relations.ts` để dùng `db.query.*` với relations.
 
-```typescript
-import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+### Tạo và chạy migration
 
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  name: text("name"),
-  email: text("email").notNull().unique(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
-
-// Thêm bảng sản phẩm ví dụ:
-export const products = pgTable("products", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  description: text("description"),
-  price: serial("price").notNull(),
-  imageUrl: text("image_url"), // URL này sau có thể lưu từ Supabase Storage
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
-```
-
-### Tạo file Migration & Áp dụng thay đổi
-
-Sau khi thay đổi/thêm bảng ở file `schema.ts`, bạn cần chạy 2 lệnh sau:
-
-1. **Sinh file SQL Migration:**
-   Lệnh này đọc schema và xuất ra file SQL trong folder `src/db/migrations`.
-
+1. **Sinh file SQL:**
    ```bash
    npx drizzle-kit generate
    ```
+   File SQL nằm trong `src/db/migrations/`.
 
-2. **Áp dụng lên Database:**
-   Lệnh này thực thi các lệnh migration lên database thật (Local/Remote) của bạn.
+2. **Áp dụng lên database:**
    ```bash
    npx drizzle-kit migrate
    ```
 
-## 3. Query Database (Drizzle)
+## 3. Query database (Drizzle)
 
-Việc query và nhận về type-safe raw data sẽ thực hiện bằng instance database (`db`) tại module `src/db`.
-
-**Lên lấy Database Connection Instance:**
+Import instance và schema từ `@/db` (alias trỏ tới `src/db`):
 
 ```typescript
-import { db } from "@/db"; // import alias
-import { users, products } from "@/db/schema";
+import { db } from "@/db";
+import { users, products } from "@/db/schemas";
+import { eq, and, like } from "drizzle-orm";
 ```
 
-### Các ví dụ thông dụng (CRUD)
+### Ví dụ CRUD
 
-**Lấy toàn bộ sản phẩm:**
-
+**Select:**
 ```typescript
-const allProducts = await db.select().from(products);
-```
+const all = await db.select().from(products);
 
-**Lấy dữ liệu có điều kiện (WHERE):**
-
-```typescript
-import { eq } from "drizzle-orm"; // Các toán tử: eq, gt, lt, and, or, like...
-
-const getUser = await db
+const one = await db
   .select()
   .from(users)
   .where(eq(users.email, "admin@example.com"));
 ```
 
-**Thêm dữ liệu (INSERT):**
-
+**Relational query (sau khi đã khai báo relations):**
 ```typescript
-const newUser = await db
-  .insert(users)
-  .values({
-    name: "New User",
-    email: "new_user@example.com",
-  })
-  .returning(); // .returning() để trả về dữ liệu vừa insert
+const withCategory = await db.query.products.findMany({
+  where: eq(products.isActive, true),
+  with: { category: true },
+});
 ```
 
-**Cập nhật dữ liệu (UPDATE):**
-
+**Insert:**
 ```typescript
-await db.update(users).set({ name: "Updated Name" }).where(eq(users.id, 1));
+const [inserted] = await db.insert(users).values({
+  username: "newuser",
+  password: hashedPassword,
+  email: "user@example.com",
+  roleId: roleId,
+}).returning();
 ```
 
-**Xoá dữ liệu (DELETE):**
-
+**Update:**
 ```typescript
-await db.delete(users).where(eq(users.id, 1));
+await db.update(users).set({ firstName: "New" }).where(eq(users.id, userId));
 ```
 
-## 4. Tương tác với Supabase Storage / Auth
-
-Mặc dù thao tác database đã có Drizzle lo, nhưng nếu bạn cần gọi các dịch vụ khác của Supabase (ví dụ upload file), bạn sẽ cần sử dụng Client của Supabase mà bạn đã setup.
-
-Đảm bảo bạn luôn kiểm tra ngữ cảnh là bạn đang ở Server (Route Handlers, Server Action, Server Component) hay là Browser/Client Component.
-
-**Ví dụ, Upload ảnh ở Server (ví dụ Server Action):**
-
+**Delete:**
 ```typescript
-import { createClient } from "@/lib/supabase/server";
-
-export async function uploadProductImage(formData: FormData) {
-  const file = formData.get("image") as File;
-
-  // Tránh việc truyền tham số tĩnh ở bản mới, dùng hàm khởi tạo server-side
-  const supabase = createClient();
-
-  const { data, error } = await supabase.storage
-    .from("product-images")
-    .upload(`public/${file.name}`, file);
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  return data;
-}
+await db.delete(users).where(eq(users.id, userId));
 ```
 
-## 5. Tổng kết quy trình chuẩn
+## 4. Upload media (Cloudinary)
 
-1. Nếu cần **sửa cấu trúc DB** -> Sửa `src/db/schema.ts` -> Chạy `generate` -> Chạy `migrate`.
-2. Nếu bạn cần query thông thường (Select, Insert, Update) -> Dùng `db` từ `@/db` **(Drizzle)**
-3. Nếu bạn cần sử dụng dịch vụ tệp (Image storage) hoăc Đăng Nhập/Đăng ký -> Dùng **Supabase Client SDK** (`lib/supabase/server` hoặc `lib/supabase/client`).
+Upload ảnh/file không qua Drizzle; thực hiện trong **Route Handlers** (vd. `src/app/api/admin/products/upload/route.ts`). Server nhận file, gọi Cloudinary API/SDK, lấy URL hoặc public ID rồi lưu vào cột tương ứng trong bảng (vd. `products.image_urls`, `product_descriptions.content_id` nếu dùng asset ID).
+
+## 5. Tổng kết quy trình
+
+1. **Sửa cấu trúc DB:** Sửa file trong `src/db/schemas/` → `npx drizzle-kit generate` → `npx drizzle-kit migrate`.
+2. **Query/Insert/Update/Delete:** Dùng `db` từ `@/db` (Drizzle).
+3. **Auth:** JWT trong cookie, verify trong API bằng `verifyAuth()` / `requireAdmin()` từ `@/lib/auth-guard`.
+4. **Media:** Upload qua Cloudinary trong API route, lưu URL/ID vào DB bằng Drizzle.

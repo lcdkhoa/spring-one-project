@@ -1,50 +1,77 @@
 # Frontend Architecture Document
 
 ## Overview
-Dự án SpringOne (SMLABVN) sử dụng Next.js 16 (App Router) làm framework chính cho Frontend. Đây là một website thương mại điện tử chuyên bán linh kiện điện tử, yêu cầu giao diện tải nhanh, SEO tốt và trải nghiệm người dùng mượt mà.
+
+Dự án SpringOne (SMLABVN) dùng **Next.js 16 (App Router)** với TypeScript. Website thương mại điện tử linh kiện điện tử, yêu cầu giao diện tải nhanh, SEO tốt và trải nghiệm người dùng mượt mà. Routing có **đa ngôn ngữ** qua segment `[locale]` và **next-intl**.
 
 ## Tech Stack
+
 - **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
-- **UI Components:** Shadcn UI (dựa trên Radix UI primitives)
+- **UI Components:** Shadcn UI (Radix UI primitives)
 - **Icons:** Lucide React
+- **i18n:** next-intl (locales: `vi`, `en`; default: `vi`)
+- **State (client):** Zustand (auth, cart)
 
-## Cấu Trúc Thư Mục (App Router)
-Dự án sử dụng cơ chế Route Groups của Next.js để tách biệt các layout mà không ảnh hưởng đến URL path.
+## Cấu trúc thư mục (App Router)
+
+Route gốc nằm dưới `src/app/[locale]/` để mọi trang đều có locale. Các route group không thay đổi path (chỉ layout).
 
 ```text
-src/
-└── app/
-    ├── (storefront)/        # Routing cho phía người mua hàng
-    │   ├── layout.tsx       # Layout chính gồm Header, Footer
-    │   ├── page.tsx         # / (Home page)
-    │   ├── products/        # /products (Danh sách sản phẩm)
-    │   └── cart/            # /cart (Giỏ hàng & Checkout)
+src/app/
+└── [locale]/
+    ├── layout.tsx              # Root: font, globals.css, NextIntlClientProvider, Toaster, Analytics
+    ├── (storefront)/            # Cửa hàng (Header + Footer)
+    │   ├── layout.tsx
+    │   ├── page.tsx             # / (Trang chủ)
+    │   ├── loading.tsx
+    │   ├── products/
+    │   │   ├── page.tsx         # /products
+    │   │   ├── [id]/page.tsx    # /products/[id]
+    │   │   └── management/      # Admin quản lý sản phẩm
+    │   │       ├── page.tsx
+    │   │       └── ProductManagementClient.tsx
+    │   ├── cart/page.tsx        # /cart
+    │   ├── checkout/page.tsx    # /checkout
+    │   ├── orders/
+    │   │   ├── page.tsx         # /orders (danh sách đơn)
+    │   │   ├── [id]/page.tsx    # /orders/[id]
+    │   │   └── management/       # Admin quản lý đơn
+    │   ├── promotions/management/  # Admin khuyến mãi
+    │   ├── articles/
+    │   │   ├── page.tsx         # /articles
+    │   │   ├── [id]/page.tsx
+    │   │   └── management/      # Admin bài viết
+    │   ├── profile/page.tsx    # /profile
+    │   └── contact/page.tsx    # /contact
     │
-    ├── (auth)/              # Routing cho xác thực người dùng
-    │   ├── layout.tsx       # Layout tối giản cho Auth
-    │   ├── login/           # /login
-    │   └── register/        # /register
+    ├── (auth)/
+    │   ├── layout.tsx
+    │   ├── loading.tsx
+    │   ├── login/page.tsx       # /login
+    │   └── register/page.tsx    # /register
     │
-    ├── (admin)/             # Routing cho Admin Panel (Dashboard)
-    │   ├── layout.tsx       # Layout có Sidebar quản trị
-    │   └── dashboard/       # /dashboard
-    │
-    └── layout.tsx           # Root layout chứa global CSS và Font
+    └── ...
 ```
 
-## Styling Strategy
-- **Utility-First:** Sử dụng Tailwind CSS để style trực tiếp trên class. Không viết custom CSS trừ khi thực sự cần thiết (trong `globals.css`).
-- **Design System:** Tận dụng hệ thống màu sắc và biến CSS của Shadcn UI (`background`, `foreground`, `primary`, `muted`, etc.) giúp việc support Dark Mode/Light Mode dễ dàng trong tương lai.
-- **Responsive:** Sử dụng các breakpoint mặc định của Tailwind (`sm`, `md`, `lg`, `xl`, `2xl`). Ưu tiên thiết kế Mobile First.
+**Lưu ý:** Điều hướng và link phải dùng `Link`, `useRouter`, `usePathname` từ `@/i18n/routing` để giữ locale.
 
-## State Management (Dự kiến)
-- **Server State:** Next.js App Router (Server Components & `fetch` caching) kết hợp cùng Supabase SSR.
-- **Client State (Global):** Sử dụng Zustand hoặc Context API cho các state dùng chung như trạng thái Giỏ hàng (Cart) hoặc User Session (nếu cần quản lý phức tạp ở client).
-- **Client State (Local):** `useState`, `useReducer` của React.
+## Styling
+
+- **Utility-first:** Tailwind CSS; hạn chế custom CSS (dùng trong `globals.css` khi cần).
+- **Design system:** Biến CSS và theme Shadcn UI (`background`, `foreground`, `primary`, `muted`, …) để dễ hỗ trợ Dark/Light mode.
+- **Responsive:** Breakpoint Tailwind (`sm`, `md`, `lg`, `xl`, `2xl`), ưu tiên mobile first.
+
+## State management
+
+- **Server state:** Server Components + Drizzle `db` cho data từ DB; client gọi API qua `fetchApi` cho mutation.
+- **Client state (global):**
+  - **Zustand:** `src/store/useAuthStore.ts` (user, isAuthenticated, setAuth, clearAuth; persist localStorage); `src/store/useCartStore.ts` (cart, fetchCart, addToCart, updateItem, removeItem; gọi API giỏ hàng).
+- **Client state (local):** `useState`, `useReducer` trong từng component.
 
 ## Performance & SEO
-- Tận dụng tối đa Server Components của Next.js để giảm bundle size gửi xuống client.
-- Sử dụng `<Image />` của Next.js thay vì thẻ `<img>` truyền thống (cần cấu hình domain của Cloudinary trong `next.config.ts`).
-- Định nghĩa Metadata (Title, Description) cho từng route để tối ưu SEO.
+
+- Tận dụng Server Components để giảm bundle client.
+- Dùng `<Image />` của Next.js (cấu hình domain Cloudinary trong `next.config.ts` nếu dùng).
+- Metadata (title, description) cho từng route khi cần SEO.

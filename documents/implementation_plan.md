@@ -2,75 +2,77 @@
 
 ## Goal Description
 
-Build "Project SpringOne", a modern e-commerce website for introducing and selling electronic components. The website will have a bright, modern UI and include functionalities such as a shopping cart, user registration, and an admin panel for product management. The project will be built with the latest Next.js 2026, styled with Tailwind CSS and Radix UI (Shadcn UI), and will use Supabase for the database and authentication, Cloudinary for image hosting, and Vercel for deployment. Online payments are deferred for the future.
+Xây dựng website thương mại điện tử **SpringOne (SMLABVN)** giới thiệu và bán linh kiện điện tử. Giao diện hiện đại, đầy đủ chức năng giỏ hàng, đăng ký/đăng nhập, và khu vực admin quản lý sản phẩm, đơn hàng, khuyến mãi, bài viết. Dự án dùng Next.js 16 (App Router), Tailwind CSS v4, Shadcn UI (Radix), **Drizzle ORM + PostgreSQL** cho database, **JWT + cookie** cho auth, Cloudinary cho media, Vercel cho deployment. Thanh toán trực tuyến (Stripe, VNPay) để sau.
 
 ## User Review Required
 
 > [!IMPORTANT]
 >
-> - Please review the proposed **Database Schema** to ensure it captures all minimum requirements for products and orders.
-> - The initial checkout process will be designed to collect shipping information and create an order in the database with a "Pending Payment" status, since no direct online payment gateways (like Stripe or VNPay) are integrated yet. Is this acceptable?
-> - For Radix UI / Headless UI, I plan to use **Shadcn UI** as it provides an excellent wrapper around Radix UI primitives with Tailwind CSS.
+> - Kiểm tra lại **Database Schema** (xem `documents/entities.md` và `src/db/schemas/`) đã đủ cho sản phẩm, đơn hàng, khuyến mãi, bài viết, giỏ hàng.
+> - Checkout hiện thu thập thông tin giao hàng và tạo đơn với trạng thái phù hợp (vd. pending payment); chưa tích hợp cổng thanh toán trực tuyến — có chấp nhận được không?
+> - Shadcn UI (wrapper Radix + Tailwind) đã được dùng làm thư viện UI chính.
 
-## Proposed Architecture and Stack
+## Kiến trúc & stack hiện tại
 
-- **Framework:** Next.js (App Router, latest version)
-- **Styling:** Tailwind CSS (latest) + Shadcn UI (Radix UI primitives)
-- **Database & Auth:** Supabase
-- **Media Storage:** Cloudinary
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS v4 + Shadcn UI (Radix UI primitives)
+- **Database:** PostgreSQL (Drizzle ORM, biến `DATABASE_URI`)
+- **Auth:** JWT (cookie `token`) + bcrypt; API: `/api/users/register`, `/api/users/login`, `/api/users/logout`
+- **Media:** Cloudinary (upload ảnh sản phẩm, bài viết, nội dung mô tả)
 - **Deployment:** Vercel
+- **i18n:** next-intl (vi, en), route `[locale]`
 
-## File Structure & Proposed Changes
+## Cấu trúc đã triển khai
 
-The project will be organized natively using the Next.js App Router:
+### `src/app/[locale]` (Routes)
 
-### `src/app` (Routes)
+- **Storefront:** `page.tsx` (trang chủ), `products/page.tsx`, `products/[id]/page.tsx`, `products/management/` (admin), `cart/page.tsx`, `checkout/page.tsx`, `orders/page.tsx`, `orders/[id]/page.tsx`, `orders/management/` (admin), `promotions/management/` (admin), `articles/page.tsx`, `articles/[id]/page.tsx`, `articles/management/` (admin), `profile/page.tsx`, `contact/page.tsx`
+- **Auth:** `(auth)/login/page.tsx`, `(auth)/register/page.tsx`
+- **Layout:** `[locale]/layout.tsx` (font, NextIntlClientProvider, Toaster, Analytics), `(storefront)/layout.tsx` (Header, Footer)
 
-- #### [NEW] `src/app/(storefront)/page.tsx`
-  Main landing page with a modern, bright UI showcasing featured electronic components.
-- #### [NEW] `src/app/(storefront)/products/page.tsx`
-  Product listing page with basic filtering/search capabilities.
-- #### [NEW] `src/app/(storefront)/cart/page.tsx`
-  Shopping cart and checkout form (collecting user details for manual payment).
-- #### [NEW] `src/app/(auth)/login/page.tsx` & `register/page.tsx`
-  Supabase authentication pages.
-- #### [NEW] `src/app/(admin)/dashboard/page.tsx`
-  Admin panel root.
-- #### [NEW] `src/app/(admin)/products/page.tsx`
-  Interface to add, edit, or delete products.
+### `src/app/api` (Route Handlers)
 
-### `src/components` (UI)
+- Health, users (register, login, logout, profile, change-password, upload-avatar), user-addresses, payment-methods
+- products (public + admin CRUD, upload, upload-description), admin/categories
+- carts, carts/items
+- orders, admin/orders
+- promotions/validate, admin/promotions
+- articles (public + admin CRUD, upload-image, upload-content)
 
-- #### [NEW] `src/components/ui/*`
-  Shadcn UI components (Buttons, Inputs, Dialogs, Cards, etc.)
-- #### [NEW] `src/components/layout/*`
-  Headers, Footers, and Admin Sidebar.
-- #### [NEW] `src/components/storefront/ProductCard.tsx`
-  Display individual electronic components.
+### `src/components`
 
-### `src/lib` (Utilities)
+- **ui/** Shadcn: button, input, card, badge, sheet, dropdown-menu, separator, dialog, tabs, carousel, pagination, avatar, sonner, loading
+- **layout/** Header, Footer, UserNav, CartBadge
+- **storefront/** ProductCard, AddToCartDrawer, ProductActions, ProductGallery, ProductDescriptionRenderer, HeroCarousel, Breadcrumbs, ArticleCard, ArticleContentRenderer
+- **LanguageSwitcher** (i18n)
 
-- #### [NEW] `src/lib/supabase/client.ts` & `server.ts`
-  Supabase connection utilities.
-- #### [NEW] `src/lib/cloudinary.ts`
-  Helper functions for uploading product images.
+### `src/lib`
 
-## Database Schema (Supabase)
+- api.ts (fetchApi), auth-guard.ts (verifyAuth, requireAdmin), format.ts, utils.ts, category-icons.tsx, rate-limit.ts
 
-1. **profiles**: `id` (references auth.users), `full_name`, `role` (admin/customer), `created_at`.
-2. **products**: `id`, `name`, `description`, `price_vnd`, `image_url`, `stock_quantity`, `category`, `created_at`.
-3. **orders**: `id`, `user_id`, `status` (pending, completed, cancelled), `total_amount_vnd`, `shipping_address`, `phone_number`, `created_at`.
-4. **order_items**: `id`, `order_id`, `product_id`, `quantity`, `price_at_time`.
+### `src/store`
 
-## Verification Plan
+- useAuthStore (Zustand, persist), useCartStore (Zustand, gọi API cart)
 
-### Automated Tests
+### Database (Drizzle)
 
-- Run `npm run lint` and `npm run build` to ensure the core static configuration and Next.js setup are robust.
-- Setup a dummy test script to verify environment variables for Supabase and Cloudinary are correctly loaded.
+- Schema trong `src/db/schemas/`: roles, users, user_addresses, categories, product_descriptions, products, reviews, inventory_logs, payment_methods, promotions, promotion_usages, orders, order_status_logs, order_items, cart, cart_items, article_descriptions, articles
+- Migrations: `src/db/migrations/` (drizzle-kit generate / migrate)
 
-### Manual Verification
+### Middleware
 
-1. **UI/Styling:** Start the development server locally (`npm run dev`) and verify that the homepage renders correctly with the Next.js and Tailwind setup.
-2. **Authentication:** Create a test user via the signup page and verify the session state.
-3. **Database & Cloudinary:** Inside the Admin panel, test uploading a dummy product image to Cloudinary and saving the product record to Supabase. Verify it appears on the storefront.
+- Logic trong **`proxy.ts`** (next-intl + bảo vệ route customer-only và admin-only); cần đảm bảo Next.js dùng đúng file (có thể đổi tên thành `middleware.ts` nếu cần).
+
+## Verification
+
+### Tự động
+
+- `npm run lint`, `npm run build` để kiểm tra cấu hình và build.
+- Có thể thêm script kiểm tra biến môi trường (DATABASE_URI, JWT_SECRET, Cloudinary, v.v.).
+
+### Thủ công
+
+1. **UI:** Chạy `npm run dev`, kiểm tra trang chủ, danh sách sản phẩm, chi tiết sản phẩm, giỏ hàng, checkout.
+2. **Auth:** Đăng ký, đăng nhập, đăng xuất; kiểm tra cookie và redirect (customer vs admin).
+3. **Admin:** Đăng nhập admin, thêm/sửa/xóa sản phẩm, upload ảnh Cloudinary; quản lý đơn hàng, khuyến mãi, bài viết.
+4. **i18n:** Chuyển locale vi/en, kiểm tra link và nội dung dịch.

@@ -1,66 +1,86 @@
 # Hướng dẫn Đa ngôn ngữ (Multi-language)
 
-Dự án này sử dụng thư viện `next-intl` để hỗ trợ đa ngôn ngữ cho Next.js (App Router). Dưới đây là cấu trúc và cách triển khai.
+Dự án dùng **next-intl** cho đa ngôn ngữ trên Next.js App Router. URL có thể có prefix locale tùy cấu hình; mọi link và điều hướng nên dùng API từ `@/i18n/routing` để giữ đúng locale.
 
-## 1. Cấu trúc Thư mục i18n
+## 1. Cấu trúc thư mục i18n
 
-Các file quan trọng liên quan đến i18n nằm trong `src/i18n/`:
+- **`src/i18n/routing.ts`**  
+  Định nghĩa `locales` (vd. `["vi", "en"]`), `defaultLocale` (vd. `"vi"`), `localePrefix` (vd. `"as-needed"`). Export `Link`, `redirect`, `usePathname`, `useRouter`, `getPathname` từ `createNavigation(routing)` — dùng các API này thay cho `next/link` và `next/navigation` khi cần giữ locale.
 
--   `routing.ts`: Định nghĩa danh sách các ngôn ngữ hỗ trợ (`locales`), ngôn ngữ mặc định (`defaultLocale`), và cấu hình URL.
--   `request.ts`: Cấu hình để nạp file ngôn ngữ (JSON) tương ứng dựa trên locale hiện tại.
+- **`src/i18n/request.ts`**  
+  Cấu hình `getRequestConfig`: chọn locale cho request và load file messages tương ứng (vd. `messages/${locale}.json`).
 
-Các file dịch thuật nằm trong thư mục `messages/`:
--   `en.json`: Nội dung tiếng Anh.
--   `vi.json`: Nội dung tiếng Việt.
+- **`messages/`** (ở root project)  
+  File dịch theo locale:
+  - `messages/vi.json`
+  - `messages/en.json`
 
-## 2. Cách thêm một ngôn ngữ mới
+## 2. Thêm ngôn ngữ mới
 
-Để thêm một ngôn ngữ mới (ví dụ: `jp` - Tiếng Nhật):
+Ví dụ thêm `jp` (Tiếng Nhật):
 
-1.  **Cập nhật `src/i18n/routing.ts`**:
-    Thêm `"jp"` vào mảng `locales`.
-    ```typescript
-    export const routing = defineRouting({
-      locales: ["vi", "en", "jp"], // Thêm "jp"
-      defaultLocale: "vi",
-      // ...
-    });
-    ```
+1. **Cập nhật `src/i18n/routing.ts`**  
+   Thêm `"jp"` vào `locales`:
+   ```typescript
+   export const routing = defineRouting({
+     locales: ["vi", "en", "jp"],
+     defaultLocale: "vi",
+     localePrefix: "as-needed",
+   });
+   ```
 
-2.  **Tạo file dịch thuật**:
-    Tạo file `messages/jp.json` với cấu trúc tương tự các file hiện có.
+2. **Tạo file dịch**  
+   Tạo `messages/jp.json` với cấu trúc giống `vi.json` / `en.json`.
 
-3.  **Cập nhật Middleware (nếu cần)**:
-    Trong `src/middleware.ts`, đảm bảo matcher bao gồm ngôn ngữ mới nếu bạn viết thủ công (hiện tại matcher đã hỗ trợ tự động thông qua regex).
+3. **Middleware**  
+   Nếu dùng middleware cho auth/locale (hiện tại trong `proxy.ts`), cập nhật mảng `LOCALES` cho khớp với `routing.locales` để strip locale đúng.
 
-## 3. Cách sử dụng trong Code
+## 3. Sử dụng trong code
 
-### 3.1. Server Components
-Sử dụng `useTranslations` từ `next-intl`.
+### Server Components
+
+Dùng `getTranslations` hoặc `useTranslations` từ `next-intl` (server dùng `getTranslations`):
 
 ```tsx
-import { useTranslations } from 'next-intl';
+import { getTranslations } from "next-intl/server";
 
-export default function MyComponent() {
-  const t = useTranslations('HomePage');
-  return <h1>{t('title')}</h1>;
+export default async function Page() {
+  const t = await getTranslations("Namespace");
+  return <h1>{t("key")}</h1>;
 }
 ```
 
-### 3.2. Client Components
-Bạn cần bọc các Client Components trong `NextIntlClientProvider` (đã được thiết lập sẵn trong `layout.tsx`). Cách dùng tương tự Server Components.
+### Client Components
 
-### 3.3. Điều hướng (Navigation)
-Sử dụng `Link`, `useRouter`, `usePathname` từ `@/i18n/routing` thay vì từ `next/link` hay `next/navigation` để đảm bảo locale luôn được giữ trên URL.
+Đã bọc trong `NextIntlClientProvider` ở `src/app/[locale]/layout.tsx`, nên có thể dùng `useTranslations`:
 
 ```tsx
-import { Link } from '@/i18n/routing';
+"use client";
+import { useTranslations } from "next-intl";
+
+export function ClientPart() {
+  const t = useTranslations("Namespace");
+  return <span>{t("key")}</span>;
+}
+```
+
+### Điều hướng (Navigation)
+
+Dùng `Link`, `useRouter`, `usePathname`, `redirect`, `getPathname` từ `@/i18n/routing`:
+
+```tsx
+import { Link, useRouter, usePathname } from "@/i18n/routing";
 
 <Link href="/about">Giới thiệu</Link>
 ```
 
-## 4. Cấu hình Kỹ thuật quan trọng
+## 4. Cấu hình kỹ thuật
 
--   **`next.config.ts`**: Sử dụng `createNextIntlPlugin` để tích hợp vào quá trình build của Next.js.
--   **Dynamic Rendering**: Trong `layout.tsx`, hàm `generateStaticParams` được dùng để tạo sẵn các route cho từng ngôn ngữ lúc build time.
--   **Locale Detection**: Được xử lý tự động bởi Middleware dựa trên Header hoặc URL.
+- **`next.config.ts`**  
+  Dùng `createNextIntlPlugin()` (hoặc tương đương) và wrap config với `withNextIntl(...)`.
+
+- **Static params**  
+  Trong `src/app/[locale]/layout.tsx`, `generateStaticParams` trả về `routing.locales.map(locale => ({ locale }))` để build từng locale.
+
+- **Middleware**  
+  Logic locale (và auth redirect) nằm trong `proxy.ts`; Next.js thường mong đợi file tên `middleware.ts` ở root hoặc `src/`, nên nếu cần thì export middleware từ file đó (hoặc đổi tên `proxy.ts` thành `middleware.ts`).
