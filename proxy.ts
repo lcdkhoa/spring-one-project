@@ -8,7 +8,11 @@ const intlMiddleware = createMiddleware(routing);
 const CUSTOMER_ONLY_ROUTES = ["/cart", "/checkout", "/orders"];
 
 /** Routes only accessible by admin users */
-const ADMIN_ONLY_ROUTES = ["/products/management", "/orders/management"];
+const ADMIN_ONLY_ROUTES = [
+  "/products/management",
+  "/orders/management",
+  "/promotions/management",
+];
 
 /** Supported locales - must match routing.ts */
 const LOCALES = ["vi", "en"];
@@ -49,12 +53,13 @@ export default function middleware(req: NextRequest) {
   const isAuthenticated = !!payload;
   const isAdmin = payload?.roleCode === "admin";
 
-  const isAdminRoute = ADMIN_ONLY_ROUTES.some((r) =>
-    cleanPath.startsWith(r)
-  );
-  const isCustomerOnlyRoute = CUSTOMER_ONLY_ROUTES.some((r) =>
-    cleanPath === r || cleanPath.startsWith(`${r}/`)
-  );
+  const isAdminRoute = ADMIN_ONLY_ROUTES.some((r) => cleanPath.startsWith(r));
+  // Customer-only: match /orders, /orders/:id etc., but exclude admin sub-routes like /orders/management
+  const isCustomerOnlyRoute =
+    !isAdminRoute &&
+    CUSTOMER_ONLY_ROUTES.some(
+      (r) => cleanPath === r || cleanPath.startsWith(`${r}/`)
+    );
 
   const url = req.nextUrl.clone();
 
