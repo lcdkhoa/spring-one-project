@@ -1,3 +1,6 @@
+/**
+ * Copyright (c) 2025 lcdkhoa. All rights reserved.
+ */
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../css/globals.css";
