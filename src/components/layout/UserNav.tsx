@@ -16,6 +16,7 @@ import { User, LogOut, Package, Loader2, ShoppingBag, ClipboardList, BookOpen } 
 import { Link, useRouter } from "@/i18n/routing";
 import { toast } from "sonner";
 import { fetchApi } from "@/lib/api";
+import { getImageUrl } from "@/lib/format";
 import { useTranslations } from "next-intl";
 
 export function UserNav() {
@@ -65,7 +66,10 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src={user.avatarUrl || ""} alt={user.username} />
+            <AvatarImage
+              src={user.avatarUrl ? getImageUrl(user.avatarUrl, { width: 80 }) : ""}
+              alt={user.username}
+            />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
         </Button>
